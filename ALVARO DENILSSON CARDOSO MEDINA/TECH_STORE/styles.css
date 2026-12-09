@@ -1,0 +1,379 @@
+
+/* =================================
+   1. CONFIGURACION GENERAL
+================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #f4f7fc;
+    color: #1e293b;
+}
+
+/* =================================
+   2. ENCABEZADO
+================================= */
+
+.header {
+    background-color: #0f172a;
+    color: white;
+    padding: 18px 7%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #38bdf8;
+}
+
+.logo i {
+    margin-right: 8px;
+}
+
+.menu {
+    display: flex;
+    gap: 30px;
+}
+
+.menu a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.menu a:hover {
+    color: #38bdf8;
+}
+
+/* =================================
+   3. ICONO DEL CARRITO
+================================= */
+
+.cart-icon {
+    position: relative;
+    font-size: 23px;
+    cursor: pointer;
+}
+
+.cart-icon span {
+    position: absolute;
+    top: -12px;
+    right: -13px;
+    background-color: #ef4444;
+    color: white;
+    font-size: 12px;
+    padding: 4px 7px;
+    border-radius: 50%;
+}
+
+/* =================================
+   4. BANNER PRINCIPAL
+================================= */
+
+.hero {
+    min-height: 380px;
+    display: flex;
+    align-items: center;
+    padding: 60px 10%;
+    background: linear-gradient(120deg, #0f172a, #1e40af, #0284c7);
+    color: white;
+}
+
+.hero-content {
+    max-width: 650px;
+}
+
+.hero h1 {
+    font-size: 46px;
+    margin-bottom: 18px;
+}
+
+.hero p {
+    font-size: 20px;
+    margin-bottom: 30px;
+    color: #dbeafe;
+}
+
+.btn {
+    display: inline-block;
+    background-color: #38bdf8;
+    color: #0f172a;
+    border: none;
+    padding: 13px 25px;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    background-color: #0ea5e9;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* =================================
+   5. CATALOGO DE PRODUCTOS
+================================= */
+
+.container {
+    padding: 65px 7%;
+}
+
+.container h2 {
+    font-size: 32px;
+    text-align: center;
+    color: #0f172a;
+    margin-bottom: 12px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 40px;
+    font-size: 16px;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+/* Tarjetas de productos */
+
+.product-card {
+    background-color: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+    transition: 0.3s;
+}
+
+.product-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
+}
+
+.product-card img {
+    width: 100%;
+    height: 210px;
+    object-fit: contain;
+    padding: 15px;
+}
+
+.product-info {
+    padding: 20px;
+}
+
+.product-info h3 {
+    font-size: 19px;
+    margin-bottom: 10px;
+    color: #0f172a;
+}
+
+.product-info p {
+    color: #64748b;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.price {
+    font-size: 22px;
+    font-weight: bold;
+    color: #0284c7;
+    margin-bottom: 15px;
+}
+
+.product-info button {
+    width: 100%;
+}
+
+/* =================================
+   6. CARRITO DE COMPRAS
+================================= */
+
+.cart-section {
+    background-color: white;
+    margin: 20px 7% 60px;
+    padding: 35px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.cart-section h2 {
+    margin-bottom: 25px;
+    color: #0f172a;
+}
+
+.cart-section h2 i {
+    color: #0284c7;
+    margin-right: 10px;
+}
+
+#contenidoCarrito {
+    padding: 15px 0;
+    color: #64748b;
+}
+
+.cart-total {
+    border-top: 1px solid #e2e8f0;
+    padding-top: 20px;
+    margin-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.cart-total h3 {
+    font-size: 23px;
+    color: #0f172a;
+}
+
+/* =================================
+   7. PIE DE PAGINA
+================================= */
+
+.footer {
+    background-color: #0f172a;
+    color: #cbd5e1;
+    text-align: center;
+    padding: 25px;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+/* =================================
+   8. ADAPTACION A CELULARES
+================================= */
+
+@media (max-width: 768px) {
+
+    .header {
+        flex-wrap: wrap;
+        gap: 18px;
+        padding: 18px 5%;
+    }
+
+    .menu {
+        gap: 15px;
+        flex-wrap: wrap;
+    }
+
+    .hero {
+        min-height: 300px;
+        padding: 45px 7%;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero p {
+        font-size: 17px;
+    }
+
+    .product-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .cart-total {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .menu {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .cart-section {
+        margin: 15px 4% 40px;
+        padding: 22px;
+    }
+
+    .container {
+        padding: 40px 5%;
+    }
+}
+
+/* Elementos del carrito */
+
+.cart-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 18px 0;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.cart-item p {
+    color: #64748b;
+    margin-top: 6px;
+}
+
+.cart-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.quantity-btn {
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 6px;
+    background: #dbeafe;
+    color: #1e40af;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.delete-btn {
+    border: none;
+    background: #fee2e2;
+    color: #dc2626;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .cart-item {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}

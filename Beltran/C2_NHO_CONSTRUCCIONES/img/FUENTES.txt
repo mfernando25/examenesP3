@@ -1,0 +1,10 @@
+FOTOGRAFÍAS
+
+Imágenes de referencia descargadas de Unsplash para este proyecto académico. No representan obras reales de NHO CONSTRUCCIONES S. A.
+
+obra: https://images.unsplash.com/photo-1504307651254-35680f356dfd
+residencial: https://images.unsplash.com/photo-1600585154340-be6161a56a0c
+oficinas: https://images.unsplash.com/photo-1486406146926-c627a92ad1ab
+arquitectura: https://images.unsplash.com/photo-1487958449943-2429e8be8625
+equipo: https://images.unsplash.com/photo-1541888946425-d81bb19240f5
+interior: https://images.unsplash.com/photo-1497366754035-f200968a6e72

@@ -1,0 +1,635 @@
+/* =====================================
+   1. VARIABLES CSS
+===================================== */
+
+:root {
+    --color-principal: #2f3e46;
+    --color-secundario: #cc6a12;
+    --color-fondo: #f6f4f0;
+    --color-texto: #2b2f33;
+}
+
+
+/* =====================================
+   2. SELECTOR UNIVERSAL
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+
+/* =====================================
+   3. ESTILOS GENERALES
+===================================== */
+
+body {
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    padding: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+h1 {
+    color: white;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+h2 {
+    color: var(--color-principal);
+    margin-top: 25px;
+    margin-bottom: 15px;
+}
+
+h3 {
+    color: var(--color-secundario);
+    margin-top: 15px;
+    margin-bottom: 10px;
+}
+
+p {
+    margin-bottom: 12px;
+}
+
+a {
+    color: var(--color-principal);
+}
+
+/* El atributo hidden siempre oculta el elemento */
+[hidden] {
+    display: none !important;
+}
+
+
+/* =====================================
+   4. ENCABEZADO Y NAVEGACIÓN
+===================================== */
+
+header {
+    background-color: var(--color-principal);
+    color: white;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+header p {
+    text-align: center;
+}
+
+nav {
+    background-color: #1f2a30;
+    padding: 15px;
+    margin-top: 15px;
+    border-radius: 6px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #ffd166;
+}
+
+
+/* =====================================
+   5. SECCIONES Y CONTENIDO
+===================================== */
+
+section {
+    background-color: white;
+    padding: 20px;
+    margin-top: 20px;
+    border: 1px solid #e3dfd8;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+section h2:first-child {
+    margin-top: 0;
+}
+
+article {
+    background-color: #faf8f5;
+    padding: 15px;
+    margin-bottom: 15px;
+    border: 1px solid #e8e4dd;
+    border-radius: 6px;
+}
+
+aside {
+    background-color: #efe9df;
+    padding: 15px;
+    border: 1px solid #d9d0c3;
+    border-radius: 6px;
+}
+
+
+/* =====================================
+   6. TABLAS
+===================================== */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+caption {
+    font-weight: bold;
+    padding: 10px;
+}
+
+th, td {
+    border: 1px solid #cfc8bd;
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    background-color: var(--color-principal);
+    color: white;
+}
+
+tfoot {
+    background-color: #efe9df;
+    font-weight: bold;
+}
+
+/* Cambio visual al pasar el cursor */
+tbody tr:hover {
+    background-color: #f3efe8;
+}
+
+
+/* =====================================
+   7. FORMULARIOS
+===================================== */
+
+form {
+    background-color: #fcfbf9;
+    padding: 15px;
+    border: 1px solid #e3dfd8;
+    border-radius: 6px;
+}
+
+fieldset {
+    border: 1px solid #cfc8bd;
+    border-radius: 6px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+legend {
+    color: var(--color-principal);
+    font-weight: bold;
+}
+
+label {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+/* Selectores de atributo */
+input[type="text"],
+input[type="email"],
+input[type="number"],
+select,
+textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #cfc8bd;
+    border-radius: 4px;
+    font-family: inherit;
+    box-sizing: border-box;
+}
+
+/* Casillas y botones de opción */
+input[type="checkbox"],
+input[type="radio"] {
+    margin: 8px;
+}
+
+/* Botón */
+button {
+    background-color: var(--color-principal);
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+button:hover {
+    background-color: var(--color-secundario);
+    transform: scale(1.05);
+}
+
+
+/* =====================================
+   8. IMÁGENES
+===================================== */
+
+.imagen {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 8px;
+
+    transition: filter 0.3s, opacity 0.3s;
+}
+
+.imagen:hover {
+    filter: grayscale(50%);
+    opacity: 0.85;
+}
+
+figure {
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #e3dfd8;
+    border-radius: 6px;
+}
+
+figcaption {
+    color: var(--color-principal);
+    font-weight: bold;
+    padding: 10px;
+}
+
+
+/* =====================================
+   9. IMAGEN COMO FONDO
+   BLOQUE OPCIONAL
+===================================== */
+
+.bloque-fondo {
+    background-image: linear-gradient(rgba(31, 42, 48, 0.72), rgba(31, 42, 48, 0.72)),
+                      url("imagenes/fondo.jpg");
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 30px;
+    margin-top: 20px;
+    border: none;
+}
+
+.bloque-fondo h3 {
+    color: #ffd166;
+}
+
+
+/* =====================================
+   10. ANIMACIÓN
+   BLOQUE OPCIONAL
+===================================== */
+
+.elemento-animado {
+    width: 80px;
+    height: 80px;
+    background-color: var(--color-secundario);
+
+    animation: desplazar 3s infinite;
+}
+
+@keyframes desplazar {
+
+    0% {
+        transform: translateX(0);
+    }
+
+    50% {
+        transform: translateX(100px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+
+}
+
+
+/* =====================================
+   11. SVG
+===================================== */
+
+svg circle,
+svg rect,
+svg polygon {
+    stroke: #1f2a30;
+    stroke-width: 2.5;
+    fill: var(--color-secundario);
+
+    transition: fill 0.3s, transform 0.3s;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+svg .forma-2 {
+    fill: var(--color-principal);
+}
+
+svg .forma-3 {
+    fill: #e8b04a;
+}
+
+/* Cambio de color al pasar el cursor */
+svg circle:hover,
+svg rect:hover,
+svg polygon:hover {
+    fill: var(--color-principal);
+    transform: scale(1.06);
+}
+
+svg .forma-2:hover {
+    fill: var(--color-secundario);
+}
+
+svg text {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+    fill: var(--color-texto);
+    text-anchor: middle;
+}
+
+
+/* =====================================
+   12. PSEUDOELEMENTO
+===================================== */
+
+.aviso::before {
+    content: "Catálogo: ";
+    font-weight: bold;
+    color: var(--color-principal);
+}
+
+
+/* =====================================
+   13. PIE DE PÁGINA
+===================================== */
+
+footer {
+    background-color: var(--color-principal);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 25px;
+    border-radius: 8px;
+}
+
+footer a {
+    color: white;
+}
+
+
+/* =====================================
+   14. CATÁLOGO Y PRODUCTOS
+   (se llenan con JavaScript)
+===================================== */
+
+.promo {
+    width: fit-content;
+    margin: 10px auto 0;
+    padding: 4px 16px;
+    background-color: rgba(255, 255, 255, 0.12);
+    border-radius: 999px;
+    font-size: 0.9em;
+}
+
+#contador {
+    background-color: var(--color-secundario);
+    color: white;
+    padding: 1px 8px;
+    border-radius: 10px;
+    font-size: 0.85em;
+    font-weight: bold;
+}
+
+.buscador {
+    margin-bottom: 15px;
+}
+
+.catalogo {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 15px;
+}
+
+.catalogo article {
+    margin-bottom: 0;
+}
+
+.catalogo .imagen {
+    height: 170px;
+    margin-bottom: 10px;
+}
+
+.producto {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 10px;
+    align-items: center;
+    padding: 8px 0;
+    border-top: 1px solid #e8e4dd;
+}
+
+.producto > div {
+    grid-column: 1 / -1;
+}
+
+.producto small {
+    display: block;
+    color: #6b6f73;
+}
+
+.precio {
+    font-weight: bold;
+    color: var(--color-principal);
+}
+
+.boton-chico {
+    padding: 6px 12px;
+    font-size: 0.9em;
+}
+
+
+/* =====================================
+   15. CARRITO DE COMPRAS
+===================================== */
+
+.tabla-scroll {
+    overflow-x: auto;
+}
+
+.cantidad {
+    display: inline-block;
+    min-width: 32px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.acciones-carrito {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    margin-top: 15px;
+}
+
+.acciones-carrito input[type="text"] {
+    width: auto;
+    flex: 1;
+    min-width: 160px;
+    margin-bottom: 0;
+}
+
+.mensaje-carrito {
+    margin-top: 12px;
+    font-weight: bold;
+    color: var(--color-principal);
+}
+
+#registro-eventos {
+    margin-left: 20px;
+    font-size: 0.9em;
+}
+
+
+/* =====================================
+   16. IMAGEN DEL PLANO
+===================================== */
+
+.imagen-mapa {
+    display: block;
+    width: 100%;
+    max-width: 520px;
+    height: auto;
+    margin: 0 auto;
+    object-fit: contain;
+}
+
+
+/* =====================================
+   17. INTERACCIÓN (JavaScript)
+===================================== */
+
+/* Campo activo (evento focus) */
+input:focus,
+select:focus,
+textarea:focus,
+.enfocado {
+    outline: 2px solid var(--color-secundario);
+    outline-offset: 1px;
+}
+
+#ayuda-campo {
+    color: var(--color-secundario);
+    font-weight: bold;
+    min-height: 1.5em;
+}
+
+/* Mensaje emergente (temporizador) */
+#toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%) translateY(20px);
+    background-color: #1f2a30;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 6px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s, transform 0.3s;
+    z-index: 10;
+}
+
+#toast.visible {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+/* Botón para subir (evento scroll) */
+#btnSubir {
+    position: fixed;
+    right: 20px;
+    bottom: 20px;
+    padding: 10px 14px;
+    z-index: 9;
+}
+
+
+/* =====================================
+   18. PANTALLAS PEQUEÑAS
+===================================== */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 10px;
+    }
+
+    th, td {
+        padding: 6px;
+        font-size: 0.9em;
+    }
+
+    #toast {
+        width: 80%;
+        text-align: center;
+    }
+
+}
+
+
+/* =====================================
+   19. RESUMEN DEL CATÁLOGO
+===================================== */
+
+pre {
+    background-color: #1f2a30;
+    color: #e8e4dd;
+    padding: 12px;
+    border-radius: 6px;
+    white-space: pre-wrap;
+    margin-bottom: 12px;
+    font-size: 0.9em;
+}
+
+#resumen ul {
+    margin: 0 0 12px 25px;
+}
+
+#resumen label {
+    display: block;
+}
+
+#resumen input[type="number"] {
+    width: 100%;
+    max-width: 240px;
+    margin-bottom: 10px;
+}
+
+#resumen button {
+    margin: 0 8px 10px 0;
+}

@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chaski Market · Sabores y tejidos del Cusco</title>
+  <meta name="description" content="Tienda en línea de café, cacao, granos andinos y tejidos hechos a mano en Cusco. Trabajo práctico de JavaScript.">
+  <link rel="stylesheet" href="estilos.css">
+  <!-- defer para que el script corra cuando el HTML ya está armado -->
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <!-- Iconos que reutilizamos con <use>. Así no dependemos de ninguna librería. -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-bolsa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.1 12.2a1 1 0 0 1-1 .8H7.1a1 1 0 0 1-1-.8L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></symbol>
+      <symbol id="i-lupa" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+      <symbol id="i-corazon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5S4 15.4 4 9.6A4.1 4.1 0 0 1 8.1 5.5c1.6 0 3 .9 3.9 2.3.9-1.4 2.300-2.300 3.900-2.300A4.100 4.100 0 0 1 20 9.600c0 5.800-8 10.900-8 10.900Z"/></symbol>
+      <symbol id="i-cerrar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="i-mas" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-menos" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14"/></symbol>
+      <symbol id="i-arriba" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 14 6-6 6 6"/></symbol>
+      <symbol id="i-camion" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7.500" cy="17.500" r="1.800"/><circle cx="17" cy="17.500" r="1.800"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- Pantalla de carga: la quita el evento "load" de la ventana (ver script.js) -->
+  <div class="pantalla-carga" id="pantallaCarga" role="status" aria-live="polite">
+    <div class="pantalla-carga__marca">
+      <span class="pantalla-carga__rombo"></span>
+      <p>Un chaski va corriendo con tu pedido…</p>
+    </div>
+  </div>
+
+  <div class="progreso-scroll" id="progresoScroll" aria-hidden="true"></div>
+
+  <header class="cabecera" id="cabecera">
+    <div class="guarda" aria-hidden="true"></div>
+    <div class="cabecera__fila contenedor">
+      <a class="marca" href="#inicio" aria-label="Chaski Market, ir al inicio">
+        <svg class="marca__logo" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M20 2 26 8h6v6l6 6-6 6v6h-6l-6 6-6-6H8v-6l-6-6 6-6V8h6z" fill="#b8472a"/>
+          <path d="M20 10 24 14h4v4l4 4-4 4v4h-4l-4 4-4-4h-4v-4l-4-4 4-4v-4h4z" fill="#f7f0e3"/>
+          <circle cx="20" cy="20" r="4.500" fill="#d99a2b"/>
+        </svg>
+        <span class="marca__texto">
+          <strong>Chaski Market</strong>
+          <small>Cusco · hecho con manos andinas</small>
+        </span>
+      </a>
+
+      <form class="buscador" id="formBuscar" role="search" autocomplete="off">
+        <svg class="ico buscador__lupa" aria-hidden="true"><use href="#i-lupa"/></svg>
+        <input type="search" id="buscar" name="q" placeholder="Busca café, chullo, quinua…" aria-label="Buscar productos" aria-controls="sugerencias" spellcheck="false">
+        <kbd class="buscador__tecla" title="Atajo de teclado">/</kbd>
+        <div class="sugerencias" id="sugerencias" hidden></div>
+      </form>
+
+      <button type="button" class="btn-carrito" id="btnCarrito" aria-label="Abrir el carrito" aria-haspopup="dialog">
+        <svg class="ico" aria-hidden="true"><use href="#i-bolsa"/></svg>
+        <span class="badge" id="badge" data-vacio="true">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="inicio">
+
+    <section class="portada contenedor" aria-labelledby="tituloPortada">
+      <div class="portada__texto">
+        <p class="sobretitulo">Cusco · envíos a todo el Perú</p>
+        <h1 id="tituloPortada">Del Valle Sagrado<br>a tu mesa.</h1>
+        <p class="portada__bajada">
+          Café de altura, cacao, granos andinos y tejidos que salen de talleres familiares de la región.
+          Pagas en soles, con Yape si quieres, y te llega a casa.
+        </p>
+        <div class="portada__acciones">
+          <a class="btn btn--primario" href="#catalogo">Ver el catálogo</a>
+          <a class="btn btn--fantasma" href="#atajos">Atajos del teclado</a>
+        </div>
+      </div>
+      <div class="portada__arte" id="arteHero" aria-hidden="true"></div>
+    </section>
+
+    <section class="relampago" id="relampago" aria-label="Oferta del día">
+      <div class="contenedor relampago__fila">
+        <p class="relampago__texto">
+          <strong>Cupón <code>RELAMPAGO</code></strong>
+          <span id="relampagoDetalle">15% extra en tu compra. Termina en</span>
+        </p>
+        <p class="reloj" id="reloj" role="timer" aria-live="off">
+          <span id="relH">00</span><i>:</i><span id="relM">00</span><i>:</i><span id="relS">00</span>
+        </p>
+        <button type="button" class="btn btn--chico" id="copiarRelampago">Copiar cupón</button>
+      </div>
+    </section>
+
+    <section class="catalogo contenedor" id="catalogo" aria-labelledby="tituloCatalogo">
+      <div class="catalogo__cabecera">
+        <h2 id="tituloCatalogo">Catálogo</h2>
+        <p class="resultados" id="resultados" aria-live="polite"></p>
+      </div>
+
+      <div class="barra" role="region" aria-label="Filtros del catálogo">
+        <div class="chips" id="chips" role="group" aria-label="Categorías"></div>
+        <div class="controles">
+          <label class="control">
+            <span>Ordenar</span>
+            <select id="orden">
+              <option value="relevancia">Recomendados</option>
+              <option value="precio-asc">Precio: menor a mayor</option>
+              <option value="precio-desc">Precio: mayor a menor</option>
+              <option value="nombre">Nombre (A–Z)</option>
+              <option value="oferta">Mayor ahorro</option>
+            </select>
+          </label>
+          <label class="control control--rango">
+            <span>Hasta <output id="salidaPrecio">S/ 0</output></span>
+            <input type="range" id="precioMax" min="0" max="100" step="5" value="100">
+          </label>
+          <label class="check">
+            <input type="checkbox" id="soloOfertas">
+            <span>Solo ofertas</span>
+          </label>
+          <button type="button" class="btn-favs" id="soloFavs" aria-pressed="false">
+            <svg class="ico" aria-hidden="true"><use href="#i-corazon"/></svg>
+            Favoritos <span id="contFavs">0</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="grid" id="grid"></div>
+
+      <div class="vacio" id="vacio" hidden>
+        <p class="vacio__titulo">No encontramos nada con esos filtros.</p>
+        <p id="vacioDetalle"></p>
+        <button type="button" class="btn btn--fantasma" id="limpiarFiltros">Quitar filtros</button>
+      </div>
+    </section>
+
+    <section class="pasos contenedor" aria-labelledby="tituloPasos">
+      <h2 id="tituloPasos">Así de simple</h2>
+      <ol>
+        <li><strong>Elige</strong><span>Filtra por categoría o busca por nombre. Guarda tus favoritos con el corazón.</span></li>
+        <li><strong>Revisa</strong><span>En el carrito aplicas cupones y ves el envío según tu región, antes de pagar.</span></li>
+        <li><strong>Recibe</strong><span>Confirmas con tus datos y te damos un código de pedido para seguirlo.</span></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="pie" id="atajos">
+    <div class="guarda" aria-hidden="true"></div>
+    <div class="pie__cuerpo contenedor">
+      <div>
+        <p class="pie__marca">Chaski Market</p>
+        <p class="pie__nota">Proyecto académico · Trabajo práctico grupal, Consolidado 2 (JavaScript). Los productos y precios son ficticios.</p>
+      </div>
+      <div>
+        <p class="pie__titulo">Atajos del teclado</p>
+        <ul class="atajos">
+          <li><kbd>/</kbd> ir al buscador</li>
+          <li><kbd>C</kbd> abrir o cerrar el carrito</li>
+          <li><kbd>Esc</kbd> cerrar lo que esté abierto</li>
+        </ul>
+      </div>
+      <div>
+        <p class="pie__titulo">Para curiosos</p>
+        <label class="check check--pie">
+          <input type="checkbox" id="verPropagacion">
+          <span>Mostrar cómo viaja un clic</span>
+        </label>
+        <p class="pie__nota">Muestra la fase de captura y de burbujeo. Haz clic en un producto o dentro del carrito.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ Carrito (panel lateral) ============ -->
+  <aside class="carrito" id="carrito" aria-hidden="true" inert>
+    <div class="carrito__panel" id="panelCarrito" role="dialog" aria-modal="true" aria-labelledby="tituloCarrito">
+      <header class="carrito__cab">
+        <h2 id="tituloCarrito">Tu carrito <span class="carrito__cant" id="cantCarrito"></span></h2>
+        <button type="button" class="icono-btn" id="cerrarCarrito" aria-label="Cerrar carrito">
+          <svg class="ico" aria-hidden="true"><use href="#i-cerrar"/></svg>
+        </button>
+      </header>
+
+      <div class="carrito__cuerpo">
+        <div class="carrito__vacio" id="carritoVacio">
+          <p class="carrito__vacio-titulo">Todavía no hay nada por aquí.</p>
+          <p>Agrega un café o un chullo y lo vemos juntos.</p>
+        </div>
+
+        <ul class="lineas" id="lineas"></ul>
+
+        <div class="envio-prog" id="envioProg" hidden>
+          <p id="envioTexto"></p>
+          <div class="envio-prog__barra"><span id="envioBarra"></span></div>
+        </div>
+
+        <form class="cupon" id="formCupon" novalidate>
+          <label for="codigoCupon">¿Tienes un cupón?</label>
+          <div class="cupon__fila">
+            <input type="text" id="codigoCupon" placeholder="CUSCO10" maxlength="14" autocomplete="off" autocapitalize="characters">
+            <button type="submit" class="btn btn--chico">Aplicar</button>
+          </div>
+          <p class="cupon__msg" id="msgCupon" role="status"></p>
+        </form>
+
+        <label class="campo-region">
+          <span>Enviar a</span>
+          <select id="region" data-region></select>
+        </label>
+      </div>
+
+      <footer class="carrito__pie">
+        <dl class="resumen" id="resumen">
+          <div><dt>Subtotal</dt><dd id="resSubtotal">S/ 0.00</dd></div>
+          <div id="filaDescuento" hidden><dt id="resDescuentoNombre">Descuento</dt><dd id="resDescuento">S/ 0.00</dd></div>
+          <div><dt>Envío</dt><dd id="resEnvio">S/ 0.00</dd></div>
+          <div class="resumen__total"><dt>Total</dt><dd id="resTotal">S/ 0.00</dd></div>
+          <p class="resumen__igv" id="resIgv"></p>
+        </dl>
+        <div class="carrito__acciones">
+          <button type="button" class="btn btn--fantasma" id="vaciarCarrito">Vaciar</button>
+          <button type="button" class="btn btn--primario" id="irPagar">Finalizar compra</button>
+        </div>
+      </footer>
+    </div>
+  </aside>
+
+  <!-- ============ Detalle de producto ============ -->
+  <dialog class="dialogo" id="dlgDetalle" aria-labelledby="detTitulo">
+    <div class="dialogo__caja" id="detCuerpo"></div>
+  </dialog>
+
+  <!-- ============ Checkout ============ -->
+  <dialog class="dialogo dialogo--ancho" id="dlgPago" aria-labelledby="pagoTitulo">
+    <div class="dialogo__caja">
+      <button type="button" class="icono-btn dialogo__cerrar" data-cerrar-dialogo aria-label="Cerrar">
+        <svg class="ico" aria-hidden="true"><use href="#i-cerrar"/></svg>
+      </button>
+
+      <div class="pago" id="pagoContenido">
+        <form class="pago__form" id="formPago" novalidate>
+          <h2 id="pagoTitulo">Finalizar compra</h2>
+          <p class="pago__intro">Solo pedimos lo necesario para entregarte el pedido.</p>
+
+          <div class="campo">
+            <label for="f-nombre">Nombre y apellido</label>
+            <input id="f-nombre" name="nombre" type="text" autocomplete="name" required>
+            <small class="error" id="err-nombre"></small>
+          </div>
+          <div class="campos-2">
+            <div class="campo">
+              <label for="f-dni">DNI</label>
+              <input id="f-dni" name="dni" type="text" inputmode="numeric" required>
+              <small class="error" id="err-dni"></small>
+            </div>
+            <div class="campo">
+              <label for="f-telefono">Celular</label>
+              <input id="f-telefono" name="telefono" type="tel" inputmode="numeric" autocomplete="tel-national" required>
+              <small class="error" id="err-telefono"></small>
+            </div>
+          </div>
+          <div class="campo">
+            <label for="f-email">Correo</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required>
+            <small class="error" id="err-email"></small>
+          </div>
+          <div class="campos-2">
+            <div class="campo">
+              <label for="f-region">Región de entrega</label>
+              <select id="f-region" data-region></select>
+            </div>
+            <div class="campo">
+              <label for="f-direccion">Dirección</label>
+              <input id="f-direccion" name="direccion" type="text" autocomplete="street-address" required>
+              <small class="error" id="err-direccion"></small>
+            </div>
+          </div>
+
+          <fieldset class="metodos">
+            <legend>Cómo vas a pagar</legend>
+            <label class="metodo"><input type="radio" name="metodo" value="yape" checked><span>Yape o Plin</span></label>
+            <label class="metodo"><input type="radio" name="metodo" value="tarjeta"><span>Tarjeta</span></label>
+            <label class="metodo" id="metodoContra"><input type="radio" name="metodo" value="contraentrega"><span>Contra entrega</span></label>
+            <p class="metodos__ayuda" id="ayudaMetodo"></p>
+          </fieldset>
+
+          <label class="check check--terminos">
+            <input type="checkbox" name="terminos" id="f-terminos">
+            <span>Acepto las condiciones de compra y el uso de mis datos para este pedido.</span>
+          </label>
+          <small class="error" id="err-terminos"></small>
+
+          <button type="submit" class="btn btn--primario btn--ancho" id="btnPagar">Confirmar pedido</button>
+        </form>
+
+        <aside class="pago__resumen" aria-label="Resumen del pedido">
+          <h3>Tu pedido</h3>
+          <ul id="pagoLineas"></ul>
+          <dl class="resumen resumen--chico" id="pagoTotales"></dl>
+        </aside>
+      </div>
+
+      <div class="pago-ok" id="pagoOk" hidden>
+        <div class="pago-ok__sello" aria-hidden="true">✓</div>
+        <h2 id="okTitulo">¡Pedido recibido!</h2>
+        <p id="okMensaje"></p>
+        <p class="pago-ok__codigo">Código de pedido <strong id="okCodigo"></strong></p>
+        <button type="button" class="btn btn--primario" data-cerrar-dialogo>Seguir comprando</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
+
+  <button type="button" class="subir" id="subir" aria-label="Volver arriba" hidden>
+    <svg class="ico" aria-hidden="true"><use href="#i-arriba"/></svg>
+  </button>
+
+  <!-- Bitácora de propagación de eventos (se activa desde el pie de página) -->
+  <section class="bitacora" id="bitacora" aria-label="Bitácora de propagación de eventos" hidden>
+    <header>
+      <strong>Camino del clic</strong>
+      <button type="button" class="enlace" id="limpiarBitacora">Limpiar</button>
+    </header>
+    <ol id="bitacoraLista"></ol>
+  </section>
+
+</body>
+</html>

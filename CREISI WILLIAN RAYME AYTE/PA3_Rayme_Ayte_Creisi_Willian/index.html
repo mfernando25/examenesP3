@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <!-- METADATOS DEL DOCUMENTO -->
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <meta
+      name="description"
+      content="Guía de los principales atractivos del Cusco para turistas nacionales y extranjeros: Machu Picchu, Valle Sagrado, Sacsayhuamán y Montaña de Colores."
+    />
+
+    <meta
+      name="keywords"
+      content="Cusco, Machu Picchu, Valle Sagrado, Sacsayhuamán, Montaña de Colores, turismo"
+    />
+
+    <meta name="author" content="Equipo del proyecto" />
+
+    <title>Cusco Andino | Guía de destinos</title>
+
+    <!-- CONEXIÓN CON CSS EXTERNO -->
+    <link rel="stylesheet" href="estilos.css" />
+  </head>
+
+  <body>
+    <!-- ==================================
+         1. ENCABEZADO
+    =================================== -->
+
+    <header id="inicio">
+      <h1>Cusco Andino</h1>
+
+      <p>
+        Guía para conocer Machu Picchu, el Valle Sagrado, Sacsayhuamán y la
+        Montaña de Colores.
+      </p>
+
+      <!-- NAVEGACIÓN -->
+      <nav>
+        <ul>
+          <li><a href="#presentacion">Inicio</a></li>
+          <li><a href="#contenido">Destinos</a></li>
+          <li><a href="#informacion">Datos prácticos</a></li>
+          <li><a href="#itinerario">Mi itinerario</a></li>
+          <li><a href="#formulario">Contacto</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- ==================================
+         2. PRESENTACIÓN
+    =================================== -->
+
+    <section id="presentacion">
+      <h2>Antes de viajar</h2>
+
+      <p class="aviso">Pensada para turistas nacionales y extranjeros.</p>
+
+      <p id="saludo">Bienvenido al Cusco.</p>
+
+      <p>
+        Aquí encuentras cada destino con su descripción, fotografía, ubicación y
+        recomendaciones, más los datos para planificar: cómo llegar, la mejor
+        época y cómo cuidarte en la altura.
+      </p>
+
+      <p>Hora en Cusco: <strong id="reloj">--:--:--</strong></p>
+    </section>
+
+    <!-- ==================================
+         3. CONTENIDO PRINCIPAL
+    =================================== -->
+
+    <section id="contenido">
+      <h2>Destinos</h2>
+
+      <!-- PRIMER BLOQUE DE CONTENIDO -->
+      <div id="listaDestinos"></div>
+
+      <p id="aviso"></p>
+
+      <!-- SEGUNDO BLOQUE DE CONTENIDO -->
+      <article>
+        <h3>Cómo llegar a Cusco</h3>
+
+        <p>
+          Hay vuelos desde Lima de cerca de una hora y media. Por tierra se
+          llega en bus desde Arequipa, Puno o Lima, con trayectos largos.
+          Confirma en tu aerolínea el aeropuerto de llegada antes de comprar el
+          pasaje.
+        </p>
+
+        <a href="#informacion"> Ver más información </a>
+      </article>
+
+      <!-- INFORMACIÓN COMPLEMENTARIA -->
+      <aside class="bloque-fondo">
+        <h3>Consejos para la altura</h3>
+
+        <p>
+          Cusco está a 3,399 m s. n. m. El primer día camina despacio, toma agua
+          y come liviano. Si tienes problemas del corazón o de respiración,
+          consulta con tu médico antes del viaje.
+        </p>
+      </aside>
+    </section>
+
+    <!-- ==================================
+         4. TABLA DE INFORMACIÓN
+         BLOQUE OPCIONAL
+    =================================== -->
+
+    <section id="informacion">
+      <h2>Datos prácticos</h2>
+
+      <table>
+        <caption>
+          Cómo llegar y cuándo ir
+        </caption>
+
+        <thead>
+          <tr>
+            <th>Zona</th>
+            <th>Destino</th>
+            <th>Altitud</th>
+            <th>Cómo llegar</th>
+            <th>Mejor época</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          <tr>
+            <td>Ciudad del Cusco</td>
+            <td>Sacsayhuamán</td>
+            <td>3,701 m</td>
+            <td>A pie en subida desde el centro o en taxi</td>
+            <td>Todo el año; mejor de mayo a septiembre</td>
+          </tr>
+
+          <tr>
+            <td rowspan="2">Valle del Urubamba</td>
+            <td>Machu Picchu</td>
+            <td>2,430 m</td>
+            <td>
+              Tren desde Ollantaytambo o Poroy hasta Aguas Calientes y bus a la
+              ciudadela
+            </td>
+            <td>Mayo a septiembre</td>
+          </tr>
+
+          <tr>
+            <td>Valle Sagrado</td>
+            <td>2,800 m</td>
+            <td>Bus o van desde Cusco, de 1 a 2 horas según el pueblo</td>
+            <td>Abril a octubre</td>
+          </tr>
+
+          <tr>
+            <td rowspan="2">Alta montaña</td>
+            <td>Montaña de Colores</td>
+            <td>5,036 m</td>
+            <td>
+              Salida de madrugada en movilidad (cerca de 3 horas) y caminata
+              final
+            </td>
+            <td>Mayo a septiembre</td>
+          </tr>
+
+          <tr>
+            <td>Laguna Humantay</td>
+            <td>4,200 m</td>
+            <td>
+              Movilidad hasta Soraypampa (cerca de 3 horas) y caminata de 1 a 2
+              horas
+            </td>
+            <td>Mayo a septiembre</td>
+          </tr>
+        </tbody>
+
+        <tfoot>
+          <tr>
+            <td colspan="4">Destinos registrados</td>
+            <td>5</td>
+          </tr>
+        </tfoot>
+      </table>
+    </section>
+
+    <!-- ==================================
+         5. IMÁGENES Y MULTIMEDIA
+         BLOQUE OPCIONAL
+    =================================== -->
+
+    <section id="recursos">
+      <h2>Galería y recursos</h2>
+
+      <!-- IMAGEN CON DESCRIPCIÓN -->
+      <figure>
+        <picture>
+          <source
+            media="(min-width: 800px)"
+            srcset="imagenes/imagen-grande.webp"
+          />
+
+          <source
+            media="(min-width: 500px)"
+            srcset="imagenes/imagen-mediana.jpg"
+          />
+
+          <img
+            src="imagenes/imagen-principal.jpg"
+            alt="Montaña de Colores, Vinicunca"
+            class="imagen"
+          />
+        </picture>
+
+        <figcaption>
+          Montaña de Colores (Vinicunca), a más de 5,000 m de altitud.
+        </figcaption>
+      </figure>
+
+      <!-- IMAGEN COMO ENLACE -->
+      <p>
+        <a href="#contenido"> Volver a los destinos </a>
+      </p>
+
+      <!-- REPRODUCTOR DE AUDIO -->
+      <h3>Audio de ambiente</h3>
+
+      <audio controls>
+        <source src="audio/audio.mp3" type="audio/mpeg" />
+
+        <source src="audio/audio.ogg" type="audio/ogg" />
+
+        El navegador no soporta audio.
+      </audio>
+
+      <!-- SVG -->
+      <h3>Altitud de cada destino</h3>
+
+      <svg width="320" height="120">
+        <!-- Sol -->
+        <circle cx="270" cy="30" r="18" fill="orange" />
+
+        <!-- Montaña -->
+        <polygon points="20,110 120,20 220,110" fill="gray" />
+      </svg>
+
+      <p>Machu Picchu está a 2,430 m y la Montaña de Colores a 5,036 m.</p>
+    </section>
+
+    <!-- ==================================
+         5.1 ITINERARIO
+         BLOQUE ADICIONAL
+    =================================== -->
+
+    <section id="itinerario">
+      <h2>Mi itinerario</h2>
+
+      <p>
+        Agrega destinos desde las tarjetas para calcular cuántos días necesitas.
+      </p>
+
+      <ul id="listaItinerario"></ul>
+
+      <p id="totalDias">Aún no agregaste destinos.</p>
+    </section>
+
+    <!-- ==================================
+         6. FORMULARIO
+         BLOQUE OPCIONAL
+    =================================== -->
+
+    <section id="formulario">
+      <h2>Consulta o reserva de información</h2>
+
+      <form action="#" method="get" autocomplete="on">
+        <!-- DATOS PRINCIPALES -->
+        <fieldset>
+          <legend>Datos personales</legend>
+
+          <label for="nombre">Nombre:</label>
+
+          <input
+            type="text"
+            id="nombre"
+            name="nombre"
+            placeholder="Escribe tu nombre"
+            required
+          />
+
+          <label for="correo">Correo electrónico:</label>
+
+          <input
+            type="email"
+            id="correo"
+            name="correo"
+            placeholder="correo@ejemplo.com"
+            required
+          />
+        </fieldset>
+
+        <!-- SELECCIÓN DE OPCIONES -->
+        <fieldset>
+          <legend>Destino de interés</legend>
+
+          <label for="categoria">Destino:</label>
+
+          <select id="categoria" name="categoria">
+            <option value="">Seleccionar</option>
+            <option value="Machu Picchu">Machu Picchu</option>
+            <option value="Valle Sagrado">Valle Sagrado</option>
+            <option value="Sacsayhuamán">Sacsayhuamán</option>
+            <option value="Montaña de Colores">Montaña de Colores</option>
+            <option value="Laguna Humantay">Laguna Humantay</option>
+          </select>
+        </fieldset>
+
+        <!-- OPCIONES DE SELECCIÓN -->
+        <fieldset>
+          <legend>Tu viaje</legend>
+
+          <p>Viajas desde:</p>
+
+          <input type="radio" id="peru" name="origen" value="Perú" checked />
+
+          <label for="peru">Perú</label>
+
+          <input type="radio" id="exterior" name="origen" value="Extranjero" />
+
+          <label for="exterior">Otro país</label>
+
+          <p>Mes del viaje:</p>
+
+          <select id="mes" name="mes">
+            <option value="0">enero</option>
+            <option value="1">febrero</option>
+            <option value="2">marzo</option>
+            <option value="3">abril</option>
+            <option value="4">mayo</option>
+            <option value="5">junio</option>
+            <option value="6">julio</option>
+            <option value="7">agosto</option>
+            <option value="8">septiembre</option>
+            <option value="9">octubre</option>
+            <option value="10">noviembre</option>
+            <option value="11">diciembre</option>
+          </select>
+
+          <p>Te interesa:</p>
+
+          <input type="checkbox" id="i-tren" name="intereses" value="tren" />
+
+          <label for="i-tren">Tren</label>
+
+          <input
+            type="checkbox"
+            id="i-caminata"
+            name="intereses"
+            value="caminata"
+          />
+
+          <label for="i-caminata">Caminatas</label>
+        </fieldset>
+
+        <!-- MENSAJE -->
+        <fieldset>
+          <legend>Mensaje</legend>
+
+          <label for="mensaje"> Escribe tu mensaje: </label>
+
+          <textarea
+            id="mensaje"
+            name="mensaje"
+            rows="4"
+            cols="40"
+            placeholder="Escribe aquí..."
+            maxlength="300"
+          ></textarea>
+
+          <small id="contador">0 / 300</small>
+        </fieldset>
+
+        <!-- ENVÍO -->
+        <button type="button" id="btnConsulta">Ver resumen</button>
+      </form>
+
+      <p id="resultado"></p>
+    </section>
+
+    <!-- ==================================
+         7. PIE DE PÁGINA
+    =================================== -->
+
+    <footer>
+      <p>Cusco Andino - 2026</p>
+
+      <p>
+        Proyecto académico grupal. Verifica entradas, horarios y requisitos en
+        los canales oficiales antes de viajar.
+      </p>
+
+      <details id="bitacoraBox">
+        <summary>Bitácora de eventos (propagación)</summary>
+
+        <p>
+          Haz clic en un botón de una tarjeta de destino: se registra primero la
+          captura y luego el burbujeo.
+        </p>
+
+        <ul id="bitacora"></ul>
+      </details>
+
+      <a href="#inicio">Volver al inicio</a>
+    </footer>
+
+    <button type="button" id="btnSubir">Subir</button>
+
+    <!-- ==================================
+         8. JAVASCRIPT
+         ARCHIVO EXTERNO
+    =================================== -->
+
+    <script src="script.js"></script>
+  </body>
+</html>

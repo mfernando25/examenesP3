@@ -1,0 +1,381 @@
+/* =====================================
+1. VARIABLES CSS (ESTILO HACKER VERDE)
+===================================== */
+
+:root {
+    --color-principal: #00ff66;       /* Verde neón principal */
+    --color-secundario: #00b347;      /* Verde terminal secundario */
+    --color-fondo: #070d09;           /* Fondo negro verdoso */
+    --color-superficie: #0d1711;      /* Fondo de tarjetas/secciones */
+    --color-borde: #1b3b28;           /* Borde verde oscuro */
+    --color-texto: #d8ffe6;           /* Texto claro legible */
+    --color-texto-suave: #7ec89b;     /* Texto secundario */
+}
+
+
+/* =====================================
+2. SELECTOR UNIVERSAL
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =====================================
+3. ESTILOS GENERALES
+===================================== */
+
+body {
+    font-family: "Roboto", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    padding: 20px;
+}
+
+h1 {
+    color: var(--color-principal);
+    text-align: center;
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+}
+
+h2 {
+    color: var(--color-principal);
+    margin-top: 20px;
+    margin-bottom: 15px;
+    border-bottom: 1px solid var(--color-borde);
+    padding-bottom: 6px;
+}
+
+h3 {
+    color: var(--color-secundario);
+    margin-top: 10px;
+    margin-bottom: 8px;
+}
+
+p {
+    margin-bottom: 12px;
+}
+
+a {
+    color: var(--color-principal);
+}
+
+
+/* =====================================
+4. ENCABEZADO Y NAVEGACIÓN
+===================================== */
+
+header {
+    background-color: var(--color-superficie);
+    color: var(--color-texto);
+    padding: 20px;
+    border: 1px solid var(--color-principal);
+    border-radius: 8px;
+}
+
+header p {
+    text-align: center;
+    color: var(--color-texto-suave);
+}
+
+nav {
+    background-color: #060b08;
+    padding: 12px 15px;
+    margin-top: 15px;
+    border: 1px solid var(--color-borde);
+    border-radius: 6px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+nav a {
+    color: var(--color-principal);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #ffffff;
+}
+
+
+/* =====================================
+5. SECCIONES Y CONTENIDO
+===================================== */
+
+section {
+    background-color: var(--color-superficie);
+    padding: 20px;
+    margin-top: 20px;
+    border: 1px solid var(--color-borde);
+    border-radius: 8px;
+}
+
+article.curso-card {
+    background-color: #09120d;
+    padding: 15px;
+    margin-bottom: 15px;
+    border: 1px solid var(--color-borde);
+    border-left: 4px solid var(--color-principal);
+    border-radius: 6px;
+}
+
+aside {
+    background-color: #0b1911;
+    padding: 15px;
+    border: 1px dashed var(--color-secundario);
+    border-radius: 6px;
+}
+
+
+/* =====================================
+6. TABLAS
+===================================== */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #09120d;
+}
+
+caption {
+    font-weight: bold;
+    color: var(--color-principal);
+    padding: 10px;
+}
+
+th, td {
+    border: 1px solid var(--color-borde);
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    background-color: #11291b;
+    color: var(--color-principal);
+}
+
+tfoot {
+    background-color: #0b1911;
+    color: var(--color-principal);
+    font-weight: bold;
+}
+
+/* Cambio visual al pasar el cursor */
+tbody tr:hover {
+    background-color: #112419;
+}
+
+
+/* =====================================
+7. FORMULARIOS
+===================================== */
+
+form {
+    background-color: #09120d;
+    padding: 15px;
+    border: 1px solid var(--color-borde);
+    border-radius: 6px;
+}
+
+fieldset {
+    border: 1px solid var(--color-borde);
+    padding: 15px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+}
+
+legend {
+    color: var(--color-principal);
+    font-weight: bold;
+    padding: 0 6px;
+}
+
+label {
+    font-weight: 500;
+    margin-bottom: 5px;
+    color: var(--color-texto);
+}
+
+/* Selectores de atributo */
+input[type="text"],
+input[type="email"],
+input[type="number"],
+select,
+textarea {
+    width: 100%;
+    padding: 10px;
+    margin-top: 5px;
+    margin-bottom: 12px;
+    background-color: #050907;
+    color: var(--color-principal);
+    border: 1px solid var(--color-borde);
+    border-radius: 4px;
+    font-family: "Roboto", Arial, sans-serif;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--color-principal);
+    box-shadow: 0 0 6px rgba(0, 255, 102, 0.35);
+}
+
+/* Casillas y botones de opción */
+input[type="checkbox"],
+input[type="radio"] {
+    margin: 8px 6px 8px 0;
+    accent-color: var(--color-principal);
+}
+
+/* Botón */
+button {
+    background-color: var(--color-secundario);
+    color: #050907;
+    font-weight: bold;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: "Roboto", Arial, sans-serif;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+button:hover {
+    background-color: var(--color-principal);
+    transform: scale(1.03);
+}
+
+
+/* =====================================
+8. IMÁGENES
+===================================== */
+
+.imagen {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 8px;
+    transition: filter 0.3s, opacity 0.3s;
+}
+
+.imagen:hover {
+    filter: brightness(1.1);
+    opacity: 0.9;
+}
+
+figure {
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid var(--color-borde);
+    border-radius: 6px;
+}
+
+figcaption {
+    color: var(--color-principal);
+    font-weight: 500;
+    padding: 10px 0 0 0;
+}
+
+
+/* =====================================
+9. IMAGEN COMO FONDO
+===================================== */
+
+.bloque-fondo {
+    background-color: #0b1911;
+    background-image: url("imagenes/fondo.jpg");
+    color: var(--color-texto);
+    padding: 25px;
+    margin-top: 20px;
+    border-radius: 6px;
+}
+
+
+/* =====================================
+10. ANIMACIÓN
+===================================== */
+
+.elemento-animado {
+    width: 80px;
+    height: 80px;
+    background-color: var(--color-secundario);
+    animation: desplazar 3s infinite;
+}
+
+@keyframes desplazar {
+    0% {
+        transform: translateX(0);
+    }
+    50% {
+        transform: translateX(100px);
+    }
+    100% {
+        transform: translateX(0);
+    }
+}
+
+
+/* =====================================
+11. SVG
+===================================== */
+
+svg circle,
+svg rect,
+svg polygon {
+    stroke: var(--color-principal);
+    stroke-width: 2;
+    fill: #0f2619;
+    transition: fill 0.3s;
+}
+
+/* Cambio de color al pasar el cursor */
+svg circle:hover,
+svg rect:hover,
+svg polygon:hover {
+    fill: var(--color-secundario);
+}
+
+
+/* =====================================
+12. PSEUDOELEMENTO
+===================================== */
+
+.aviso::before {
+    content: "[SYS] ";
+    font-weight: bold;
+    color: var(--color-principal);
+}
+
+
+/* =====================================
+13. PIE DE PÁGINA
+===================================== */
+
+footer {
+    background-color: var(--color-superficie);
+    color: var(--color-texto-suave);
+    text-align: center;
+    padding: 20px;
+    margin-top: 25px;
+    border: 1px solid var(--color-borde);
+    border-radius: 8px;
+}
+
+footer a {
+    color: var(--color-principal);
+}

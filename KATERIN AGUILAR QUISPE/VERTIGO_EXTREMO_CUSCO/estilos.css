@@ -1,0 +1,522 @@
+/* =====================================
+   1. VARIABLES CSS
+===================================== */
+
+:root {
+    --color-principal: #245578;
+    --color-secundario: #3498db;
+    --color-fondo: #f0f4f8;
+    --color-texto: #333333;
+}
+
+
+/* =====================================
+   2. SELECTOR UNIVERSAL
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+
+/* =====================================
+   3. ESTILOS GENERALES
+===================================== */
+
+body {
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    padding: 20px;
+}
+
+h1 {
+    color: white;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+h2 {
+    color: var(--color-principal);
+    margin-top: 25px;
+    margin-bottom: 15px;
+}
+
+h3 {
+    color: var(--color-secundario);
+    margin-top: 15px;
+    margin-bottom: 10px;
+}
+
+p {
+    margin-bottom: 12px;
+}
+
+a {
+    color: var(--color-principal);
+}
+
+
+/* =====================================
+   4. ENCABEZADO Y NAVEGACIÓN
+===================================== */
+
+header {
+    background-color: var(--color-principal);
+    color: white;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+header p {
+    text-align: center;
+}
+
+nav {
+    background-color: #193b55;
+    padding: 15px;
+    margin-top: 15px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+nav a {
+    color: white;
+    margin-right: 15px;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #f1c40f;
+}
+
+
+/* =====================================
+   5. SECCIONES Y CONTENIDO
+===================================== */
+
+section {
+    background-color: white;
+    padding: 20px;
+    margin-top: 20px;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+}
+
+article {
+    background-color: #f5f5f5;
+    padding: 15px;
+    margin-bottom: 15px;
+    border: 1px solid #dddddd;
+}
+
+aside {
+    background-color: #e8f1f8;
+    padding: 15px;
+    border: 1px solid #bbbbbb;
+}
+
+
+/* =====================================
+   6. TABLAS
+===================================== */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+caption {
+    font-weight: bold;
+    padding: 10px;
+}
+
+th, td {
+    border: 1px solid #999999;
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    background-color: var(--color-principal);
+    color: white;
+}
+
+tfoot {
+    background-color: #dceaf4;
+    font-weight: bold;
+}
+
+/* Cambio visual al pasar el cursor */
+tbody tr:hover {
+    background-color: #dceaf4;
+}
+
+
+/* =====================================
+   7. FORMULARIOS
+===================================== */
+
+form {
+    background-color: #f8f8f8;
+    padding: 15px;
+    border: 1px solid #cccccc;
+}
+
+fieldset {
+    border: 1px solid #bbbbbb;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+legend {
+    color: var(--color-principal);
+    font-weight: bold;
+}
+
+label {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+/* Selectores de atributo */
+input[type="text"],
+input[type="email"],
+input[type="number"],
+select,
+textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #999999;
+}
+
+/* Casillas y botones de opción */
+input[type="checkbox"],
+input[type="radio"] {
+    margin: 8px;
+}
+
+/* Botón */
+button {
+    background-color: var(--color-principal);
+    color: white;
+    padding: 12px 20px;
+    border: none;
+
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+button:hover {
+    background-color: var(--color-secundario);
+    transform: scale(1.05);
+}
+
+
+/* =====================================
+   8. IMÁGENES
+===================================== */
+
+.imagen {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 8px;
+
+    transition: filter 0.3s, opacity 0.3s;
+}
+
+.imagen:hover {
+    filter: grayscale(50%);
+    opacity: 0.85;
+}
+
+figure {
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #cccccc;
+}
+
+figcaption {
+    color: var(--color-principal);
+    font-weight: bold;
+    padding: 10px;
+}
+
+
+/* =====================================
+   9. IMAGEN COMO FONDO
+   BLOQUE OPCIONAL (no se usa en el HTML)
+===================================== */
+
+.bloque-fondo {
+    background-image: url("imagenes/fondo.jpg");
+    color: white;
+    padding: 30px;
+    margin-top: 20px;
+}
+
+
+/* =====================================
+   10. ANIMACIÓN
+   BLOQUE OPCIONAL (no se usa en el HTML)
+===================================== */
+
+.elemento-animado {
+    width: 80px;
+    height: 80px;
+    background-color: var(--color-secundario);
+
+    animation: desplazar 3s infinite;
+}
+
+@keyframes desplazar {
+
+    0% {
+        transform: translateX(0);
+    }
+
+    50% {
+        transform: translateX(100px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+
+}
+
+
+/* =====================================
+   11. SVG
+===================================== */
+
+svg circle,
+svg rect,
+svg polygon {
+    stroke: black;
+    stroke-width: 3;
+    fill: orange;
+
+    transition: fill 0.3s;
+}
+
+/* Cambio de color al pasar el cursor */
+svg circle:hover,
+svg rect:hover,
+svg polygon:hover {
+    fill: green;
+}
+
+
+/* =====================================
+   12. PSEUDOELEMENTO
+===================================== */
+
+.aviso::before {
+    content: "Nota: ";
+    font-weight: bold;
+    color: var(--color-principal);
+}
+
+
+/* =====================================
+   13. PIE DE PÁGINA
+===================================== */
+
+footer {
+    background-color: var(--color-principal);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 25px;
+}
+
+footer a {
+    color: white;
+}
+
+
+/* =====================================
+   14. AMPLIACIÓN JS — CARRITO, BUSCADOR,
+   TOAST, MINIATURAS Y ESTADOS DE FOCO
+   (Bloque nuevo, no altera lo anterior)
+===================================== */
+
+/* Buscador en tiempo real */
+input[type="search"] {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #999999;
+    font-family: inherit;
+    font-size: 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Foco visible (eventos focus / blur) */
+input[type="search"]:focus,
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="number"]:focus,
+select:focus,
+textarea:focus,
+.enfocado {
+    outline: none;
+    border-color: var(--color-secundario);
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+}
+
+/* Miniatura del producto dentro de la tabla */
+.miniatura {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid #cccccc;
+    display: block;
+}
+
+/* Chip de categoría */
+.chip {
+    display: inline-block;
+    padding: 2px 10px;
+    font-size: 0.8rem;
+    background: #dceaf4;
+    color: var(--color-principal);
+    border-radius: 999px;
+    font-weight: bold;
+}
+
+/* Input de cantidad dentro de la tabla */
+.input-cantidad {
+    width: 70px;
+    padding: 6px;
+    text-align: center;
+    border: 1px solid #999999;
+}
+
+/* Botón agregar */
+.btn-agregar {
+    background-color: var(--color-secundario);
+    padding: 8px 14px;
+    font-size: 0.9rem;
+    border-radius: 4px;
+}
+
+/* Botón quitar (dentro del carrito) */
+.btn-quitar {
+    background-color: #e74c3c;
+    padding: 4px 10px;
+    font-size: 0.85rem;
+    border-radius: 4px;
+}
+
+/* Items del carrito */
+#itemsCarrito {
+    margin-bottom: 15px;
+}
+
+.item-carrito {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 12px;
+    align-items: center;
+    padding: 8px 0;
+    border-bottom: 1px dashed #cccccc;
+    font-size: 0.95rem;
+}
+
+.item-carrito:last-child {
+    border-bottom: none;
+}
+
+.vacio {
+    color: #888888;
+    font-style: italic;
+}
+
+/* Mensaje del regalo */
+.mensaje-regalo {
+    padding: 10px 14px;
+    border-radius: 4px;
+    background: #f5f5f5;
+    color: #666666;
+    font-weight: bold;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.mensaje-regalo.regalo-activo {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+/* Panel de promociones (propagación de eventos) */
+.panel-promo {
+    border: 2px dashed var(--color-secundario);
+    padding: 15px;
+    border-radius: 8px;
+    background: #f0f8ff;
+}
+
+/* Botón volver arriba (evento scroll) */
+.btn-arriba {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 1.4rem;
+    font-weight: bold;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s, transform 0.2s;
+    z-index: 90;
+    padding: 0;
+}
+
+.btn-arriba.visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.btn-arriba:hover {
+    transform: translateY(-3px) scale(1.05);
+}
+
+/* Toast de notificación (setTimeout) */
+.toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: #27ae60;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 999px;
+    font-weight: bold;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, transform 0.3s, visibility 0.3s;
+    z-index: 110;
+    max-width: 90vw;
+    text-align: center;
+}
+
+.toast.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(0);
+}

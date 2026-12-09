@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <!-- METADATOS DEL DOCUMENTO -->
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Nova: tienda en línea con carrito de compras de tecnología, accesorios y productos digitales.">
+
+    <meta name="keywords"
+          content="tienda en línea, carrito de compras, tecnología, cursos, software, Nova">
+
+    <meta name="author"
+          content="Nova">
+
+    <title>Nova | Tienda en línea</title>
+
+    <!-- CONEXIÓN CON CSS EXTERNO -->
+    <link rel="stylesheet" href="estilos_v2.css">
+</head>
+
+<body>
+
+    <div id="barra-progreso" aria-hidden="true"></div>
+
+    <!-- ==================================
+         1. ENCABEZADO
+    =================================== -->
+
+    <header id="inicio">
+
+        <h1>Nova</h1>
+
+        <p>
+            Tecnología, accesorios y productos digitales con carrito de compras.
+        </p>
+
+        <p class="oferta" role="status">
+            🔥 Oferta relámpago: usa el cupón <strong>NOVA10</strong> · termina en
+            <span id="cuenta-regresiva">--:--</span>
+        </p>
+
+    </header>
+
+    <!-- NAVEGACIÓN (queda fija al hacer scroll) -->
+    <nav>
+        <ul>
+            <li><a href="#presentacion">Inicio</a></li>
+            <li><a href="#contenido">Productos</a></li>
+            <li><a href="#informacion">Envíos</a></li>
+            <li><a href="#recursos">Galería</a></li>
+            <li><a href="#formulario">Consulta</a></li>
+        </ul>
+
+        <div class="nav-acciones">
+            <input id="buscador" type="search"
+                   placeholder="Buscar… (atajo: /)"
+                   aria-label="Buscar productos" autocomplete="off">
+            <button id="btn-carrito" type="button" aria-label="Abrir carrito">
+                🛒 <span id="contador-carrito">0</span>
+            </button>
+        </div>
+    </nav>
+
+
+    <!-- ==================================
+         2. PRESENTACIÓN
+    =================================== -->
+
+    <section id="presentacion">
+
+        <h2>Bienvenido a Nova</h2>
+
+        <p class="aviso">
+            Tienda demostrativa de audio, periféricos, pantallas, cursos y software.
+        </p>
+
+        <p>
+            Explora el catálogo, filtra por categoría, agrega productos al carrito,
+            aplica cupones y elige tu zona de envío en el mapa.
+            <small id="ayuda-buscador">Escribe en el buscador y presiona Enter.</small>
+        </p>
+
+    </section>
+
+
+    <!-- AUDIO DE BIENVENIDA (sin texto) -->
+    <section class="bloque-audio">
+        <audio controls preload="metadata" aria-label="Audio de bienvenida">
+            <source src="audio/bienvenido.mp3" type="audio/mpeg">
+            El navegador no soporta audio.
+        </audio>
+    </section>
+
+    <!-- IMAGEN DE INICIO (solo imagen) -->
+    <div class="banner-inicio">
+        <img src="imagenes/inicio.jpg"
+             alt="Estantería de la tienda con accesorios de varias marcas">
+    </div>
+
+
+    <!-- ==================================
+         3. CONTENIDO PRINCIPAL (CATÁLOGO)
+    =================================== -->
+
+    <section id="contenido">
+
+        <h2>Productos destacados</h2>
+
+        <div class="controles">
+            <div id="filtros" class="filtros"></div>
+            <label for="orden">Ordenar por
+                <select id="orden">
+                    <option value="nombre">Nombre</option>
+                    <option value="precio-asc">Precio: menor a mayor</option>
+                    <option value="precio-desc">Precio: mayor a menor</option>
+                </select>
+            </label>
+        </div>
+
+        <!-- Cada producto es un <article> creado con JavaScript -->
+        <div id="catalogo" class="grilla" aria-live="polite"></div>
+
+        <!-- INFORMACIÓN COMPLEMENTARIA (imagen como fondo) -->
+        <aside class="bloque-fondo">
+
+            <h3>¿Tienes un cupón?</h3>
+
+            <p>
+                Abre el carrito e ingresa <strong>NOVA10</strong>, <strong>BIENVENIDO</strong>
+                o <strong>ENVIOGRATIS</strong>. El envío es gratis en productos físicos
+                desde S/ 200.
+            </p>
+
+        </aside>
+
+    </section>
+
+
+    <!-- ==================================
+         4. TABLA Y MAPA DE ZONAS DE ENVÍO
+    =================================== -->
+
+    <section id="informacion">
+
+        <h2>Zonas de envío</h2>
+
+        <table>
+
+            <caption>Costo de envío por zona (productos físicos)</caption>
+
+            <thead>
+                <tr>
+                    <th>Zona</th>
+                    <th>Ubicación en el mapa</th>
+                    <th>Costo</th>
+                </tr>
+            </thead>
+
+            <tbody id="tabla-zonas"></tbody>
+
+            <tfoot>
+                <tr>
+                    <td colspan="2">Envío gratis desde</td>
+                    <td id="envio-gratis">S/ 200.00</td>
+                </tr>
+            </tfoot>
+
+        </table>
+
+        <h3>Elige tu zona en el mapa</h3>
+
+        <p id="zona-info" class="zona-info">Zona seleccionada: Zona A</p>
+
+        <!-- Mapa con áreas interactivas (SVG encima de la imagen) -->
+        <div class="mapa">
+            <img src="imagenes/mapa.jpg"
+                 alt="Mapa esquemático con las zonas A, B, D y el parque">
+            <svg class="mapa__zonas" viewBox="0 0 900 560" role="group" aria-label="Zonas de envío">
+                <g data-zona="A" tabindex="0" role="button" aria-label="Seleccionar Zona A">
+                    <rect x="70" y="56" width="265" height="124" rx="18"/>
+                </g>
+                <g data-zona="B" tabindex="0" role="button" aria-label="Seleccionar Zona B">
+                    <rect x="530" y="56" width="290" height="124" rx="18"/>
+                </g>
+                <g data-zona="parque" tabindex="0" role="button" aria-label="Seleccionar Zona Parque">
+                    <rect x="70" y="331" width="265" height="164" rx="18"/>
+                </g>
+                <g data-zona="D" tabindex="0" role="button" aria-label="Seleccionar Zona D">
+                    <rect x="545" y="331" width="275" height="164" rx="18"/>
+                </g>
+            </svg>
+        </div>
+
+    </section>
+
+
+    <!-- ==================================
+         5. IMÁGENES Y MULTIMEDIA
+    =================================== -->
+
+    <section id="recursos">
+
+        <h2>Galería y recursos</h2>
+
+        <!-- IMAGEN PRINCIPAL CON DESCRIPCIÓN -->
+        <figure>
+
+            <img src="imagenes/setup.jpg"
+                 alt="Setup gamer con luces de neón, tres monitores y silla rosada"
+                 class="imagen">
+
+            <figcaption>
+                Imagen principal: Setup
+            </figcaption>
+
+        </figure>
+
+        <h3>Más imágenes</h3>
+
+        <div class="galeria">
+            <figure>
+                <img src="imagenes/nvidia.jpg"
+                     alt="Edificio de vidrio con el logo de Nvidia" class="imagen">
+                <figcaption>Empresa Nvidia</figcaption>
+            </figure>
+            <figure>
+                <img src="imagenes/iron.webp"
+                     alt="Robot humanoide blanco en un escenario oscuro" class="imagen">
+                <figcaption>Robot Iron</figcaption>
+            </figure>
+            <figure>
+                <img src="imagenes/game.jpg"
+                     alt="Arte promocional del videojuego Grand Theft Auto VI" class="imagen">
+                <figcaption>GTA VI</figcaption>
+            </figure>
+        </div>
+
+        <!-- IMAGEN COMO ENLACE -->
+        <p>
+            <a href="#contenido">
+                Volver al catálogo de productos
+            </a>
+        </p>
+
+
+        <!-- SVG -->
+        <h3>Gráficos SVG: sellos de Nova</h3>
+
+        <svg class="svg-formas" width="320" height="120" role="img"
+             aria-label="Tres sellos: envío, garantía y oferta">
+
+            <!-- Círculo -->
+            <circle cx="50" cy="60" r="40"/>
+            <text x="50" y="65" text-anchor="middle">Envío</text>
+
+            <!-- Cuadrado -->
+            <rect x="110" y="20" width="80" height="80"/>
+            <text x="150" y="65" text-anchor="middle">Garantía</text>
+
+            <!-- Rombo -->
+            <polygon points="260,20 300,60 260,100 220,60"/>
+            <text x="260" y="65" text-anchor="middle">Oferta</text>
+
+        </svg>
+
+    </section>
+
+
+    <!-- ==================================
+         6. FORMULARIO
+    =================================== -->
+
+    <section id="formulario">
+
+        <h2>Consulta sobre productos</h2>
+
+        <form action="#" method="get" autocomplete="on" novalidate>
+
+            <!-- DATOS PRINCIPALES -->
+            <fieldset>
+
+                <legend>Datos del cliente</legend>
+
+                <label for="nombre">Nombre:</label>
+                <input type="text" id="nombre" name="nombre"
+                       placeholder="Escribe tu nombre" required>
+                <small class="error" id="error-nombre"></small>
+
+                <label for="correo">Correo electrónico:</label>
+                <input type="email" id="correo" name="correo"
+                       placeholder="correo@ejemplo.com" required>
+                <small class="error" id="error-correo"></small>
+
+            </fieldset>
+
+            <!-- SELECCIÓN DE OPCIONES -->
+            <fieldset>
+
+                <legend>Producto de interés</legend>
+
+                <label for="categoria">Categoría:</label>
+                <select id="categoria" name="categoria"></select>
+                <small class="error" id="error-categoria"></small>
+
+            </fieldset>
+
+            <!-- OPCIONES DE SELECCIÓN -->
+            <fieldset>
+
+                <legend>Modalidad de atención</legend>
+
+                <p>Selecciona una alternativa:</p>
+
+                <input type="radio" id="recojo" name="modalidad" value="recojo">
+                <label for="recojo">Consulta por recojo</label>
+
+                <input type="radio" id="envio" name="modalidad" value="envío">
+                <label for="envio">Consulta por envío</label>
+
+                <p>Otros intereses:</p>
+
+                <input type="checkbox" id="ofertas" name="intereses" value="ofertas">
+                <label for="ofertas">Ofertas</label>
+
+                <input type="checkbox" id="digitales" name="intereses" value="productos digitales">
+                <label for="digitales">Productos digitales</label>
+
+            </fieldset>
+
+            <!-- MENSAJE -->
+            <fieldset>
+
+                <legend>Detalle de la consulta</legend>
+
+                <label for="mensaje">Indica qué necesitas consultar:</label>
+
+                <textarea id="mensaje" name="mensaje" rows="4" cols="40"
+                          placeholder="Escribe aquí tu consulta..."
+                          maxlength="300"></textarea>
+                <small id="contador-mensaje">0 / 300</small>
+
+            </fieldset>
+
+            <!-- VISTA PREVIA -->
+            <button type="button" id="btnConsulta">
+                Mostrar consulta
+            </button>
+
+        </form>
+
+        <p id="resultado"></p>
+
+    </section>
+
+
+    <!-- ==================================
+         7. REGISTRO DE PROPAGACIÓN DE EVENTOS
+    =================================== -->
+
+    <section class="registro" aria-label="Registro de propagación">
+        <h2>Registro de propagación de eventos</h2>
+        <p>Haz clic en una tarjeta o en un botón de producto y observa el orden:
+           <em>captura</em> (de afuera hacia adentro) y <em>burbujeo</em> (de adentro hacia afuera).</p>
+        <ol id="registro-eventos"></ol>
+    </section>
+
+
+    <!-- ==================================
+         8. PIE DE PÁGINA
+    =================================== -->
+
+    <footer>
+
+        <p>Nova</p>
+
+        <p>Consolidado 2 · Diseño Web · HTML, CSS y JavaScript.</p>
+
+        <a href="#inicio">Volver al inicio</a>
+
+    </footer>
+
+
+    <!-- ==================================
+         CARRITO (panel lateral)
+    =================================== -->
+
+    <div id="fondo" class="fondo" hidden>
+        <div id="panel-carrito" class="panel" role="dialog" aria-label="Carrito de compras">
+
+            <div class="panel__cabecera">
+                <h2>Tu carrito</h2>
+                <button id="cerrar-carrito" type="button" class="btn-icono" aria-label="Cerrar carrito">✕</button>
+            </div>
+
+            <ul id="lista-carrito" class="lista-carrito"></ul>
+
+            <label for="zona">Envío</label>
+            <select id="zona"></select>
+
+            <label for="cupon">Cupón</label>
+            <div class="cupon">
+                <input id="cupon" type="text" placeholder="Ej.: NOVA10">
+                <button id="aplicar-cupon" type="button" class="btn-sec">Aplicar</button>
+            </div>
+            <p id="msg-cupon" class="msg"></p>
+
+            <dl class="totales">
+                <div><dt>Subtotal</dt><dd id="t-subtotal">S/ 0.00</dd></div>
+                <div><dt>Descuento</dt><dd id="t-descuento">S/ 0.00</dd></div>
+                <div><dt>IGV (18%)</dt><dd id="t-igv">S/ 0.00</dd></div>
+                <div><dt>Envío</dt><dd id="t-envio">S/ 0.00</dd></div>
+                <div class="totales__final"><dt>Total</dt><dd id="t-total">S/ 0.00</dd></div>
+            </dl>
+
+            <div class="acciones">
+                <button id="vaciar" type="button" class="btn-sec">Vaciar</button>
+                <button id="pagar" type="button">Finalizar compra</button>
+            </div>
+
+        </div>
+    </div>
+
+    <button id="btn-subir" type="button" class="btn-subir" aria-label="Volver arriba" hidden>↑</button>
+    <div id="avisos" class="avisos" aria-live="assertive"></div>
+
+    <!-- ==================================
+         JAVASCRIPT (archivo externo)
+    =================================== -->
+    <script src="app.js"></script>
+
+</body>
+</html>

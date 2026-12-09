@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <!-- METADATOS DEL DOCUMENTO -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tienda de paquetes turísticos y reservas en Urubamba, Valle Sagrado de los Incas.">
+    <meta name="keywords" content="turismo, Urubamba, Valle Sagrado, carrito de compras, tours, Cusco">
+    <meta name="author" content="Equipo Descubre Urubamba">
+
+    <title>Descubre Urubamba | Reserva de Tours y Paquetes</title>
+
+    <!-- CONEXIÓN CON CSS EXTERNO -->
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+    <!-- ==================================
+         1. ENCABEZADO
+    =================================== -->
+    <header id="inicio">
+        <h1>Descubre Urubamba - Tienda de Experiencias</h1>
+        <p>
+            Reserva tus tours de aventura y cultura en el corazón del Valle Sagrado de los Incas.
+        </p>
+
+        <!-- BARRA DE OFERTA CON TEMPORIZADOR (Evento Temporizador) -->
+        <div id="barra-oferta" class="oferta-banner">
+            Oferta relámpago (10% dcto. con código <strong>VALLE10</strong>) termina en: 
+            <span id="temporizador">05:00</span>
+        </div>
+
+        <!-- NAVEGACIÓN -->
+        <nav>
+            <ul>
+                <li><a href="#presentacion">Inicio</a></li>
+                <li><a href="#contenido">Catálogo de Tours</a></li>
+                <li><a href="#carrito-seccion">Mi Carrito (<span id="contador-carrito">0</span>)</a></li>
+                <li><a href="#informacion">Tarifas</a></li>
+                <li><a href="#formulario">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+
+    <!-- ==================================
+         2. PRESENTACIÓN
+    =================================== -->
+    <section id="presentacion">
+        <h2>Bienvenidos al Portal de Reservas del Valle Sagrado</h2>
+        <p>
+            <strong>Descubre Urubamba</strong> te permite armar tu itinerario ideal seleccionando tours guiados, experiencias vivenciales y deportes de aventura con confirmación inmediata.
+        </p>
+    </section>
+
+
+    <!-- ==================================
+         3. CONTENIDO PRINCIPAL (CATÁLOGO E-COMMERCE)
+    =================================== -->
+    <section id="contenido">
+        <h2>Catálogo de Paquetes Turísticos</h2>
+
+        <!-- BUSCADOR EN TIEMPO REAL (Eventos de Teclado y Foco) -->
+        <div class="buscador-contenedor">
+            <label for="buscador-tours">Buscar destino o actividad:</label>
+            <input type="text" id="buscador-tours" placeholder="Escribe 'Maras', 'Kayak', 'Chinchero'...">
+            <select id="filtro-tipo">
+                <option value="todos">Todas las categorías</option>
+                <option value="Aventura">Turismo de Aventura</option>
+                <option value="Cultural">Turismo Cultural</option>
+            </select>
+        </div>
+
+        <!-- CONTENEDOR DE TARJETAS GENERADAS POR JS (Propagación: Captura y Burbujeo) -->
+        <div id="contenedor-catalogo" class="grid-catalogo">
+            <!-- Los tours se renderizan dinámicamente desde script.js -->
+        </div>
+
+        <!-- INFORMACIÓN COMPLEMENTARIA -->
+        <aside>
+            <h3>Política de Tarifas Dinámicas (Polimorfismo)</h3>
+            <p class="aviso">
+                Los tours de <strong>Aventura</strong> incluyen automáticamente un 15% adicional por seguro de riesgo y equipo especializado. Los tours <strong>Culturales</strong> incluyen S/ 15.00 por guía bilingüe certificado.
+            </p>
+        </aside>
+    </section>
+
+
+    <!-- ==================================
+         3.5 SECCIÓN CARRITO DE COMPRAS
+    =================================== -->
+    <section id="carrito-seccion">
+        <h2>Carrito de Reservas</h2>
+
+        <div id="lista-carrito">
+            <p>Tu carrito de reservas está vacío.</p>
+        </div>
+
+        <div class="resumen-carrito">
+            <div class="cupon-box">
+                <label for="input-cupon">Código promocional:</label>
+                <input type="text" id="input-cupon" placeholder="Ej. VALLE10">
+                <button type="button" id="btn-aplicar-cupon">Aplicar Cupón</button>
+            </div>
+
+            <div class="totales-box">
+                <p>Subtotal: <strong>S/ <span id="subtotal-carrito">0.00</span></strong></p>
+                <p>Descuento aplicado: <strong>- S/ <span id="descuento-carrito">0.00</span></strong></p>
+                <p class="total-final">Total a Pagar: <strong>S/ <span id="total-carrito">0.00</span></strong></p>
+                <p id="detalle-cuotas" class="texto-cuotas"></p>
+            </div>
+
+            <div class="acciones-carrito">
+                <button type="button" id="btn-vaciar-carrito" class="btn-secundario">Vaciar Carrito</button>
+                <button type="button" id="btn-confirmar-compra">Confirmar Reserva</button>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- ==================================
+         4. TABLA DE INFORMACIÓN
+    =================================== -->
+    <section id="informacion">
+        <h2>Guía de Visita: Horarios y Tarifas Base</h2>
+        <table>
+            <caption>Circuitos turísticos recomendados en la provincia de Urubamba</caption>
+            <thead>
+                <tr>
+                    <th>Zona / Circuito</th>
+                    <th>Atractivo Turístico</th>
+                    <th>Horario y Costo Base</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td rowspan="2">Ruta Maras - Moray</td>
+                    <td>Salineras de Maras</td>
+                    <td>07:00 a. m. - 05:00 p. m. | Base: S/ 80.00</td>
+                </tr>
+                <tr>
+                    <td>Complejo Arqueológico de Moray</td>
+                    <td>07:00 a. m. - 05:00 p. m. | Base: S/ 95.00</td>
+                </tr>
+                <tr>
+                    <td>Ruta Chinchero - Piuray</td>
+                    <td>Textilería y Kayak en Laguna</td>
+                    <td>07:30 a. m. - 05:30 p. m. | Base: S/ 120.00</td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr>
+                    <td colspan="2">Total de circuitos principales</td>
+                    <td>3 rutas disponibles</td>
+                </tr>
+            </tfoot>
+        </table>
+    </section>
+
+
+    <!-- ==================================
+         5. IMÁGENES Y MULTIMEDIA
+    =================================== -->
+    <section id="recursos">
+        <h2>Galería y Experiencia Sensorial</h2>
+
+        <figure>
+            <picture>
+                <source media="(min-width: 800px)" srcset="imagenes/urubamba-grande.webp">
+                <source media="(min-width: 500px)" srcset="imagenes/urubamba-mediana.jpg">
+                <img src="imagenes/urubamba-principal.jpg" alt="Vista panorámica del Valle Sagrado en Urubamba" class="imagen">
+            </picture>
+            <figcaption>Atardecer sobre los campos agrícolas y nevados que rodean Urubamba.</figcaption>
+        </figure>
+
+        <h3>Sonidos del Valle Sagrado</h3>
+        <audio controls>
+            <source src="audio/musica-andina.mp3" type="audio/mpeg">
+            El navegador no soporta audio.
+        </audio>
+
+        <h3>Iconografía Andina (SVG)</h3>
+        <svg width="320" height="120">
+            <circle cx="50" cy="60" r="40"/>
+            <rect x="110" y="20" width="80" height="80"/>
+            <polygon points="260,20 300,60 260,100 220,60"/>
+        </svg>
+    </section>
+
+
+    <!-- ==================================
+         6. FORMULARIO
+    =================================== -->
+    <section id="formulario">
+        <h2>Consulta Personalizada de Grupos</h2>
+        <form id="form-contacto" action="#" method="get" autocomplete="on">
+            <fieldset>
+                <legend>Datos del visitante</legend>
+                <label for="nombre">Nombre completo:</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Ej. María Quispe" required>
+
+                <label for="correo">Correo electrónico:</label>
+                <input type="email" id="correo" name="correo" placeholder="viajero@ejemplo.com" required>
+            </fieldset>
+
+            <fieldset>
+                <legend>Mensaje</legend>
+                <label for="mensaje">Escribe tu consulta:</label>
+                <textarea id="mensaje" name="mensaje" rows="4" cols="40" placeholder="Escribe aquí..." maxlength="300"></textarea>
+            </fieldset>
+
+            <button type="submit">Enviar consulta</button>
+        </form>
+    </section>
+
+
+    <!-- BOTÓN FLOTANTE DE DESPLAZAMIENTO (Evento Scroll) -->
+    <button id="btn-subir" title="Volver arriba">↑ Subir</button>
+
+
+    <!-- ==================================
+         7. PIE DE PÁGINA
+    =================================== -->
+    <footer>
+        <p>Descubre Urubamba - Proyecto Académico Consolidado 2 (2026)</p>
+        <p>Desarrollado por: [Apellido 1, Apellido 2, Apellido 3] | Urubamba, Cusco - Perú</p>
+        <a href="#inicio">Volver arriba</a>
+    </footer>
+
+    <!-- CONEXIÓN CON JAVASCRIPT EXTERNO -->
+    <script src="script.js"></script>
+</body>
+</html>

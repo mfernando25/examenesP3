@@ -1,0 +1,436 @@
+/* =====================================
+1. VARIABLES CSS
+===================================== */
+
+:root {
+    --color-principal: #245578;
+    --color-secundario: #3498db;
+    --color-fondo: #f0f4f8;
+    --color-texto: #333333;
+}
+
+
+/* =====================================
+2. SELECTOR UNIVERSAL
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =====================================
+3. ESTILOS GENERALES
+===================================== */
+
+body {
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    padding: 20px;
+}
+
+h1 {
+    color: white;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+h2 {
+    color: var(--color-principal);
+    margin-top: 25px;
+    margin-bottom: 15px;
+}
+
+h3 {
+    color: var(--color-secundario);
+    margin-top: 15px;
+    margin-bottom: 10px;
+}
+
+p {
+    margin-bottom: 12px;
+}
+
+a {
+    color: var(--color-principal);
+}
+
+
+/* =====================================
+4. ENCABEZADO Y NAVEGACIÓN
+===================================== */
+
+header {
+    background-color: var(--color-principal);
+    color: white;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+header p {
+    text-align: center;
+}
+
+nav {
+    background-color: #193b55;
+    padding: 15px;
+    margin-top: 15px;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+nav a {
+    color: white;
+    margin-right: 15px;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #f1c40f;
+}
+
+
+/* =====================================
+5. SECCIONES Y CONTENIDO
+===================================== */
+
+section {
+    background-color: white;
+    padding: 20px;
+    margin-top: 20px;
+    border: 1px solid #cccccc;
+    border-radius: 8px;
+}
+
+article {
+    background-color: #f5f5f5;
+    padding: 15px;
+    margin-bottom: 15px;
+    border: 1px solid #dddddd;
+}
+
+aside {
+    background-color: #e8f1f8;
+    padding: 15px;
+    border: 1px solid #bbbbbb;
+}
+
+
+/* =====================================
+6. TABLAS
+===================================== */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+caption {
+    font-weight: bold;
+    padding: 10px;
+}
+
+th, td {
+    border: 1px solid #999999;
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    background-color: var(--color-principal);
+    color: white;
+}
+
+tfoot {
+    background-color: #dceaf4;
+    font-weight: bold;
+}
+
+/* Cambio visual al pasar el cursor */
+tbody tr:hover {
+    background-color: #dceaf4;
+}
+
+
+/* =====================================
+7. FORMULARIOS
+===================================== */
+
+form {
+    background-color: #f8f8f8;
+    padding: 15px;
+    border: 1px solid #cccccc;
+}
+
+fieldset {
+    border: 1px solid #bbbbbb;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+legend {
+    color: var(--color-principal);
+    font-weight: bold;
+}
+
+label {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+/* Selectores de atributo */
+input[type="text"],
+input[type="email"],
+input[type="number"],
+select,
+textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #999999;
+}
+
+/* Casillas y botones de opción */
+input[type="checkbox"],
+input[type="radio"] {
+    margin: 8px;
+}
+
+/* Botón */
+button {
+    background-color: var(--color-principal);
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    cursor: pointer;
+
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+button:hover {
+    background-color: var(--color-secundario);
+    transform: scale(1.05);
+}
+
+
+/* =====================================
+8. IMÁGENES
+===================================== */
+
+.imagen {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 8px;
+
+    transition: filter 0.3s, opacity 0.3s;
+}
+
+.imagen:hover {
+    filter: grayscale(50%);
+    opacity: 0.85;
+}
+
+figure {
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #cccccc;
+}
+
+figcaption {
+    color: var(--color-principal);
+    font-weight: bold;
+    padding: 10px;
+}
+
+
+/* =====================================
+9. IMAGEN COMO FONDO
+   BLOQUE OPCIONAL
+===================================== */
+
+.bloque-fondo {
+    background-image: url("imagenes/fondo.jpg");
+    color: white;
+    padding: 30px;
+    margin-top: 20px;
+}
+
+
+/* =====================================
+10. ANIMACIÓN
+   BLOQUE OPCIONAL
+===================================== */
+
+.elemento-animado {
+    width: 80px;
+    height: 80px;
+    background-color: var(--color-secundario);
+
+    animation: desplazar 3s infinite;
+}
+
+@keyframes desplazar {
+
+    0% {
+        transform: translateX(0);
+    }
+
+    50% {
+        transform: translateX(100px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+
+}
+
+
+/* =====================================
+11. SVG
+===================================== */
+
+svg circle,
+svg rect,
+svg polygon {
+    stroke: black;
+    stroke-width: 3;
+    fill: orange;
+
+    transition: fill 0.3s;
+}
+
+/* Cambio de color al pasar el cursor */
+svg circle:hover,
+svg rect:hover,
+svg polygon:hover {
+    fill: green;
+}
+
+
+/* =====================================
+12. PSEUDOELEMENTO
+===================================== */
+
+.aviso::before {
+    content: "Nota: ";
+    font-weight: bold;
+    color: var(--color-principal);
+}
+
+
+/* =====================================
+13. PIE DE PÁGINA
+===================================== */
+
+footer {
+    background-color: var(--color-principal);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 25px;
+}
+
+footer a {
+    color: white;
+}
+
+.barra-lectura {
+    background-color: #dceaf4;
+    padding: 8px;
+    border-left: 4px solid var(--color-principal);
+    font-weight: bold;
+}
+
+.filtros-lista {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.btn-filtro.activo {
+    background-color: var(--color-secundario);
+}
+
+.grid-productos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.tarjeta-producto {
+    background-color: white;
+    border: 1px solid #cccccc;
+    padding: 15px;
+    flex: 1 1 250px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.etiqueta-formato {
+    background-color: #dceaf4;
+    color: var(--color-principal);
+    font-size: 12px;
+    font-weight: bold;
+    padding: 4px 8px;
+    display: inline-block;
+    margin-bottom: 8px;
+}
+
+.precio-item {
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--color-principal);
+    margin: 10px 0;
+}
+
+.item-carrito {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: white;
+    padding: 10px;
+    margin-bottom: 8px;
+    border: 1px solid #cccccc;
+}
+
+.btn-eliminar {
+    background-color: #c0392b;
+    padding: 6px 12px;
+}
+
+.btn-eliminar:hover {
+    background-color: #922b21;
+}
+
+.campo-enfocado {
+    border: 2px solid var(--color-secundario) !important;
+    background-color: #eef7fc;
+}
+
+#resumen-carrito {
+    margin-top: 15px;
+    padding-top: 10px;
+    border-top: 1px solid #999999;
+}
+
+#notificacion-compra {
+    margin-top: 10px;
+    font-weight: bold;
+}

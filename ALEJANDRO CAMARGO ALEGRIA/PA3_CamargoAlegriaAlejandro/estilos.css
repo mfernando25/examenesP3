@@ -1,0 +1,357 @@
+/* =====================================
+   1. VARIABLES CSS
+===================================== */
+
+:root {
+    --color-principal: #6a2c91;
+    --color-secundario: #e8575f;
+    --color-fondo: #fbf6fc;
+    --color-texto: #2e2238;
+}
+
+
+/* =====================================
+   2. SELECTOR UNIVERSAL
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* =====================================
+   3. ESTILOS GENERALES
+===================================== */
+
+body {
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    padding: 20px;
+}
+
+h1 {
+    color: white;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+h2 {
+    color: var(--color-principal);
+    margin-top: 25px;
+    margin-bottom: 15px;
+}
+
+h3 {
+    color: var(--color-secundario);
+    margin-top: 15px;
+    margin-bottom: 10px;
+}
+
+p {
+    margin-bottom: 12px;
+}
+
+a {
+    color: var(--color-principal);
+}
+
+
+/* =====================================
+   4. ENCABEZADO Y NAVEGACIÓN
+===================================== */
+
+header {
+    background-color: var(--color-principal);
+    color: white;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+header p {
+    text-align: center;
+}
+
+nav {
+    background-color: #4a1d66;
+    padding: 15px;
+    margin-top: 15px;
+}
+
+nav ul {
+    list-style: none;
+}
+
+nav li {
+    display: inline-block;
+}
+
+nav a {
+    color: white;
+    margin-right: 15px;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #ffb3b8;
+}
+
+
+/* =====================================
+   5. SECCIONES Y CONTENIDO
+===================================== */
+
+section {
+    background-color: white;
+    padding: 20px;
+    margin-top: 20px;
+    border: 1px solid #e1d0ea;
+    border-radius: 8px;
+}
+
+article {
+    background-color: #f6edfa;
+    padding: 15px;
+    margin-bottom: 15px;
+    border: 1px solid #e1d0ea;
+}
+
+aside {
+    background-color: #f0e1f7;
+    padding: 15px;
+    border: 1px solid #cfb2de;
+}
+
+
+/* =====================================
+   6. TABLAS
+===================================== */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+caption {
+    font-weight: bold;
+    padding: 10px;
+}
+
+th, td {
+    border: 1px solid #bfa3d0;
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    background-color: var(--color-principal);
+    color: white;
+}
+
+tfoot {
+    background-color: #f0e1f7;
+    font-weight: bold;
+}
+
+/* Cambio visual al pasar el cursor */
+tbody tr:hover {
+    background-color: #fdecee;
+}
+
+
+/* =====================================
+   7. FORMULARIOS
+===================================== */
+
+form {
+    background-color: #fcf9fd;
+    padding: 15px;
+    border: 1px solid #e1d0ea;
+}
+
+fieldset {
+    border: 1px solid #bfa3d0;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+legend {
+    color: var(--color-principal);
+    font-weight: bold;
+}
+
+label {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+/* Selectores de atributo */
+input[type="text"],
+input[type="email"],
+input[type="number"],
+select,
+textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #bfa3d0;
+}
+
+/* Casillas y botones de opción */
+input[type="checkbox"],
+input[type="radio"] {
+    margin: 8px;
+}
+
+/* Botón */
+button {
+    background-color: var(--color-principal);
+    color: white;
+    padding: 12px 20px;
+    border: none;
+
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+button:hover {
+    background-color: var(--color-secundario);
+    transform: scale(1.05);
+}
+
+
+/* =====================================
+   8. IMÁGENES
+===================================== */
+
+.imagen {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 8px;
+
+    transition: filter 0.3s, opacity 0.3s;
+}
+
+.imagen:hover {
+    filter: grayscale(50%);
+    opacity: 0.85;
+}
+
+figure {
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #e1d0ea;
+}
+
+figcaption {
+    color: var(--color-principal);
+    font-weight: bold;
+    padding: 10px;
+}
+
+
+/* =====================================
+   9. IMAGEN COMO FONDO
+   BLOQUE OPCIONAL
+===================================== */
+
+.bloque-fondo h3 {
+    color: white;
+}
+
+.bloque-fondo {
+    background-color: var(--color-principal);
+    background-image: url("imagenes/fondo.jpg"),
+                      linear-gradient(135deg, var(--color-principal), var(--color-secundario));
+    background-size: cover;
+    color: white;
+    border: none;
+    padding: 30px;
+    margin-top: 20px;
+}
+
+
+/* =====================================
+   10. ANIMACIÓN
+   BLOQUE OPCIONAL
+===================================== */
+
+.elemento-animado {
+    width: 80px;
+    height: 80px;
+    background-color: var(--color-secundario);
+
+    animation: desplazar 3s infinite;
+}
+
+@keyframes desplazar {
+
+    0% {
+        transform: translateX(0);
+    }
+
+    50% {
+        transform: translateX(100px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+
+}
+
+
+/* =====================================
+   11. SVG
+===================================== */
+
+svg circle,
+svg rect,
+svg polygon {
+    stroke: #4a1d66;
+    stroke-width: 3;
+    fill: var(--color-secundario);
+
+    transition: fill 0.3s;
+}
+
+/* Cambio de color al pasar el cursor */
+svg circle:hover,
+svg rect:hover,
+svg polygon:hover {
+    fill: var(--color-principal);
+}
+
+
+/* =====================================
+   12. PSEUDOELEMENTO
+===================================== */
+
+.aviso::before {
+    content: "Cusco: ";
+    font-weight: bold;
+    color: var(--color-principal);
+}
+
+
+/* =====================================
+   13. PIE DE PÁGINA
+===================================== */
+
+footer {
+    background-color: var(--color-principal);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 25px;
+}
+
+footer a {
+    color: white;
+}

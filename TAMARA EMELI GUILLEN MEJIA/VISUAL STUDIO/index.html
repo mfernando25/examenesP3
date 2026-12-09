@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tactical Store, ropa y accesorios militares.">
+    <title>Tactical Store | Equipo táctico</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <a class="brand" href="#inicio" aria-label="Ir al inicio">
+            <span class="brand-mark">TS</span>
+            <span>Tactical Store</span>
+        </a>
+
+        <nav class="nav" aria-label="Navegación principal">
+            <a class="active" href="#inicio">Inicio</a>
+            <a href="#productos">Productos</a>
+            <a href="#nosotros">Nosotros</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+
+        <div class="header-actions">
+            <button class="sound-button" id="controlMusica" type="button" aria-label="Activar música">
+                🔇 <span>Música</span>
+            </button>
+            <a class="cart-link" href="#carrito" aria-label="Ir al carrito">
+                🛒 <span>Carrito</span>
+                <span class="cart-count" id="cantidadCarrito">0</span>
+            </a>
+        </div>
+
+        <audio id="musicaFondo" loop preload="auto" autoplay>
+            <source src="musica.mp3" type="audio/mpeg">
+        </audio>
+    </header>
+
+    <main>
+        <section class="hero" id="inicio">
+            <div class="hero-content">
+                <p class="eyebrow">NUEVA COLECCIÓN 2026</p>
+                <h1>Equipo táctico para<br><span>cada misión</span></h1>
+                <p class="hero-description">Ropa resistente y accesorios funcionales diseñados para el campo, la aventura y el uso diario.</p>
+                <a class="hero-button" href="#productos">Explorar productos <span>→</span></a>
+            </div>
+            <div class="hero-image" aria-label="Equipamiento táctico">
+                <img src="hombre.jpg" alt="Hombre con equipamiento militar">
+            </div>
+        </section>
+
+        <section class="catalog" id="productos">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">CATÁLOGO</p>
+                    <h2>Productos destacados</h2>
+                </div>
+
+                <div class="filters">
+                    <label class="search-box" for="buscador">
+                        <span aria-hidden="true">⌕</span>
+                        <input type="search" id="buscador" placeholder="Buscar producto">
+                    </label>
+                    <select id="filtroCategoria" aria-label="Filtrar por categoría">
+                        <option value="todos">Todas las categorías</option>
+                        <option value="ropa">Ropa</option>
+                        <option value="calzado">Calzado</option>
+                        <option value="accesorios">Accesorios</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="listaProductos" class="product-grid" aria-live="polite"></div>
+        </section>
+
+        <section class="store-info">
+            <article>
+                <span>01</span>
+                <h3>Calidad resistente</h3>
+                <p>Productos seleccionados para soportar el uso exigente.</p>
+            </article>
+            <article>
+                <span>02</span>
+                <h3>Diseño funcional</h3>
+                <p>Práctico, cómodo y preparado para cualquier situación.</p>
+            </article>
+            <article>
+                <span>03</span>
+                <h3>Estilo moderno</h3>
+                <p>Equipamiento táctico con diseño urbano contemporáneo.</p>
+            </article>
+        </section>
+
+        <section class="cart-section" id="carrito">
+            <div class="cart-title">
+                <p class="eyebrow">TU PEDIDO</p>
+                <h2>Mi carrito</h2>
+            </div>
+            <div class="cart-layout">
+                <div id="listaCarrito" class="cart-list"></div>
+                <aside class="cart-summary">
+                    <p>Resumen</p>
+                    <div><span>Subtotal</span><strong>S/ <span id="total">0.00</span></strong></div>
+                    <div><span>Entrega</span><strong>Por confirmar</strong></div>
+                    <button id="finalizarCompra" type="button">Finalizar compra</button>
+                </aside>
+            </div>
+        </section>
+
+        <section class="about" id="nosotros">
+            <p class="eyebrow">NUESTRA HISTORIA</p>
+            <h2>Preparados para la aventura</h2>
+            <p>Somos una tienda virtual dedicada a ofrecer ropa y accesorios militares y outdoor con estilo, comodidad y resistencia.</p>
+        </section>
+
+        <section class="contact" id="contacto">
+            <div>
+                <p class="eyebrow">CONTÁCTANOS</p>
+                <h2>¿Necesitas ayuda?</h2>
+                <p>Escríbenos y responderemos tus consultas.</p>
+            </div>
+            <form id="formulario" class="contact-form">
+                <input type="text" name="nombre" placeholder="Nombre" required>
+                <input type="email" name="correo" placeholder="Correo electrónico" required>
+                <button type="submit">Enviar mensaje</button>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 Tactical Store</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

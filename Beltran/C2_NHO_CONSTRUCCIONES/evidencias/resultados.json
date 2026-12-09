@@ -1,0 +1,58 @@
+[
+  {
+    "archivo": "contacto.html",
+    "servicio": "Nu HTML Checker / W3C",
+    "errores": 0,
+    "advertencias": 0,
+    "sha256": "99ead311aee9fad81443d1fc8789f17eb28abdc41bb836b178bcdb14c6c2d4d8",
+    "fecha_utc": "2026-11-15T20:54:59.488281+00:00"
+  },
+  {
+    "archivo": "index.html",
+    "servicio": "Nu HTML Checker / W3C",
+    "errores": 0,
+    "advertencias": 0,
+    "sha256": "70edd3c97a2200d9688b004c66af784cb957a99c464e7a02fb6c1af9776468a4",
+    "fecha_utc": "2026-11-15T20:55:00.813389+00:00"
+  },
+  {
+    "archivo": "nosotros.html",
+    "servicio": "Nu HTML Checker / W3C",
+    "errores": 0,
+    "advertencias": 0,
+    "sha256": "d0075429ce564727b112581f9afa4a0aa568e13761b5a1d81234aa6c874f9e96",
+    "fecha_utc": "2026-11-15T20:55:02.223811+00:00"
+  },
+  {
+    "archivo": "proyectos.html",
+    "servicio": "Nu HTML Checker / W3C",
+    "errores": 0,
+    "advertencias": 0,
+    "sha256": "7a03bf6a04fc710c22276ee238d27bde9deacf055df3ebf8d1e2fa4eea7f5886",
+    "fecha_utc": "2026-11-15T20:55:03.572715+00:00"
+  },
+  {
+    "archivo": "servicios.html",
+    "servicio": "Nu HTML Checker / W3C",
+    "errores": 0,
+    "advertencias": 0,
+    "sha256": "3b7ab7b4ba594bf8cfc14a56f934498e731691b7b3002e92929d974509276934",
+    "fecha_utc": "2026-11-15T20:55:05.013227+00:00"
+  },
+  {
+    "archivo": "solicitud.html",
+    "servicio": "Nu HTML Checker / W3C",
+    "errores": 0,
+    "advertencias": 0,
+    "sha256": "9c471f376d12954743d7d9b8675a49af825ba1f3e0c133496bbb674c72b8f652",
+    "fecha_utc": "2026-11-15T20:55:06.303472+00:00"
+  },
+  {
+    "archivo": "css/estilos.css",
+    "servicio": "Nu HTML Checker / W3C, entrada text/css",
+    "errores": 0,
+    "advertencias": 0,
+    "sha256": "67448e17f8dc0fd1765bb4f709ff3ff99903a49ff4ee2bd45a092f785cbd8829",
+    "fecha_utc": "2026-11-15T20:55:07.894214+00:00"
+  }
+]

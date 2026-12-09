@@ -1,0 +1,468 @@
+
+/* =====================================
+   1. VARIABLES CSS
+===================================== */
+
+:root {
+    --color-principal: #a83224;
+    --color-secundario: #d97722;
+    --color-fondo: #fff8f0;
+    --color-texto: #3b302a;
+}
+
+
+/* =====================================
+   2. SELECTOR UNIVERSAL
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* añadido: los campos al 100% no se desbordan */
+}
+
+
+/* =====================================
+   3. ESTILOS GENERALES
+===================================== */
+
+body {
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    padding: 20px;
+}
+
+h1 {
+    color: white;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+h2 {
+    color: var(--color-principal);
+    margin-top: 25px;
+    margin-bottom: 15px;
+}
+
+h3 {
+    color: var(--color-secundario);
+    margin-top: 15px;
+    margin-bottom: 10px;
+}
+
+p {
+    margin-bottom: 12px;
+}
+
+a {
+    color: var(--color-principal);
+}
+
+
+/* =====================================
+   4. ENCABEZADO Y NAVEGACIÓN
+===================================== */
+
+header {
+    background-color: var(--color-principal);
+    color: white;
+    padding: 20px;
+    border-radius: 8px;
+}
+
+header p {
+    text-align: center;
+}
+
+nav {
+    background-color: #70251f;
+    padding: 15px;
+    margin-top: 15px;
+
+    /* añadido: barra fija con enlaces, buscador y carrito */
+    position: sticky;
+    top: 4px;
+    z-index: 50;
+    border-radius: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    transition: box-shadow 0.3s;
+}
+
+nav a {
+    color: white;
+    margin-right: 15px;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+nav a:hover {
+    color: #ffd166;
+}
+
+
+/* =====================================
+   5. SECCIONES Y CONTENIDO
+===================================== */
+
+section {
+    background-color: white;
+    padding: 20px;
+    margin-top: 20px;
+    border: 1px solid #e5d2c3;
+    border-radius: 8px;
+}
+
+article {
+    background-color: #fff5eb;
+    padding: 15px;
+    margin-bottom: 15px;
+    border: 1px solid #ead5c2;
+}
+
+aside {
+    background-color: #f8e4d1;
+    padding: 15px;
+    border: 1px solid #dfbea4;
+}
+
+
+/* =====================================
+   6. TABLAS
+===================================== */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: white;
+}
+
+caption {
+    font-weight: bold;
+    padding: 10px;
+}
+
+th, td {
+    border: 1px solid #c9a995;
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    background-color: var(--color-principal);
+    color: white;
+}
+
+tfoot {
+    background-color: #f8e4d1;
+    font-weight: bold;
+}
+
+/* Cambio visual al pasar el cursor */
+tbody tr:hover {
+    background-color: #fff0df;
+}
+
+
+/* =====================================
+   7. FORMULARIOS
+===================================== */
+
+form {
+    background-color: #fffaf5;
+    padding: 15px;
+    border: 1px solid #e5d2c3;
+}
+
+fieldset {
+    border: 1px solid #c9a995;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+legend {
+    color: var(--color-principal);
+    font-weight: bold;
+}
+
+label {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+/* Selectores de atributo */
+input[type="text"],
+input[type="email"],
+input[type="number"],
+select,
+textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: 1px solid #c9a995;
+}
+
+/* Casillas y botones de opción */
+input[type="checkbox"],
+input[type="radio"] {
+    margin: 8px;
+}
+
+/* Botón */
+button {
+    background-color: var(--color-principal);
+    color: white;
+    padding: 12px 20px;
+    border: none;
+
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+button:hover {
+    background-color: var(--color-secundario);
+    transform: scale(1.05);
+}
+
+
+/* =====================================
+   8. IMÁGENES
+===================================== */
+
+.imagen {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 8px;
+
+    transition: filter 0.3s, opacity 0.3s;
+}
+
+.imagen:hover {
+    filter: grayscale(50%);
+    opacity: 0.85;
+}
+
+figure {
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #e5d2c3;
+}
+
+figcaption {
+    color: var(--color-principal);
+    font-weight: bold;
+    padding: 10px;
+}
+
+
+/* =====================================
+   9. IMAGEN COMO FONDO
+   BLOQUE OPCIONAL
+===================================== */
+
+.bloque-fondo {
+    background-image: linear-gradient(rgba(60, 20, 10, 0.55), rgba(60, 20, 10, 0.55)),
+                      url("imagenes/fondo.jpg");
+    background-size: cover;
+    background-position: center;
+    color: white;
+    padding: 30px;
+    margin-top: 20px;
+}
+
+
+/* =====================================
+   10. ANIMACIÓN
+   BLOQUE OPCIONAL
+===================================== */
+
+.elemento-animado {
+    width: 80px;
+    height: 80px;
+    background-color: var(--color-secundario);
+
+    animation: desplazar 3s infinite;
+}
+
+@keyframes desplazar {
+
+    0% {
+        transform: translateX(0);
+    }
+
+    50% {
+        transform: translateX(100px);
+    }
+
+    100% {
+        transform: translateX(0);
+    }
+
+}
+
+
+/* =====================================
+   11. SVG
+===================================== */
+
+.svg-formas circle,
+.svg-formas rect,
+.svg-formas polygon {
+    stroke: #70251f;
+    stroke-width: 3;
+    fill: var(--color-secundario);
+
+    transition: fill 0.3s;
+}
+
+/* Cambio de color al pasar el cursor */
+.svg-formas circle:hover,
+.svg-formas rect:hover,
+.svg-formas polygon:hover {
+    fill: var(--color-principal);
+}
+
+
+/* =====================================
+   12. PSEUDOELEMENTO
+===================================== */
+
+.aviso::before {
+    content: "Catálogo: ";
+    font-weight: bold;
+    color: var(--color-principal);
+}
+
+
+/* =====================================
+   13. PIE DE PÁGINA
+===================================== */
+
+footer {
+    background-color: var(--color-principal);
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 25px;
+}
+
+footer a {
+    color: white;
+}
+
+
+/* =====================================
+   14. TIENDA Y CARRITO (añadido para el Consolidado 2)
+===================================== */
+
+nav ul { list-style: none; display: flex; flex-wrap: wrap; }
+nav.con-sombra { box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25); }
+.nav-acciones { display: flex; gap: 10px; align-items: center; }
+.nav-acciones input { width: 200px; margin: 0; padding: 8px 12px; border-radius: 20px; outline: none; }
+.nav-acciones input.enfocado { border-color: var(--color-secundario); box-shadow: 0 0 0 3px rgba(217, 119, 34, 0.35); }
+
+.oferta { background-color: #70251f; border-radius: 8px; padding: 8px; margin-top: 10px; margin-bottom: 0; }
+#barra-progreso { position: fixed; top: 0; left: 0; height: 4px; width: 0; background-color: #ffd166; z-index: 100; }
+
+#btn-carrito span { background-color: #ffd166; color: #3b302a; border-radius: 10px; padding: 0 8px; margin-left: 4px; }
+#btn-carrito.rebote { animation: rebote 0.4s; }
+@keyframes rebote { 40% { transform: scale(1.25); } }
+
+/* Controles y filtros */
+.controles { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 15px; }
+.controles select { width: auto; margin: 0 0 0 5px; padding: 6px; }
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { background-color: white; color: var(--color-principal); border: 2px solid var(--color-principal); border-radius: 20px; padding: 6px 14px; cursor: pointer; }
+.chip.activo, .chip:hover { background-color: var(--color-principal); color: white; }
+
+/* Catálogo: cada producto es un <article> */
+.grilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 15px; margin-bottom: 15px; }
+.grilla article { margin-bottom: 0; display: flex; flex-direction: column; gap: 6px; border-radius: 8px; }
+.grilla article button { margin-top: auto; border-radius: 20px; }
+.tarjeta__img { height: 160px; display: grid; place-items: center; font-size: 3rem; background-color: #f8e4d1; border-radius: 8px; overflow: hidden; }
+.tarjeta__img img { width: 100%; height: 160px; object-fit: contain; background-color: white; display: block; }
+.tarjeta__img--cover img { object-fit: cover; }
+.tarjeta__cat { font-size: 0.75rem; text-transform: uppercase; color: #7a6a5f; }
+.tarjeta__desc { font-size: 0.9rem; flex: 1; }
+.tarjeta__precio { font-size: 1.2rem; font-weight: bold; color: var(--color-principal); }
+.tarjeta__precio small { color: #7a6a5f; font-weight: normal; text-decoration: line-through; }
+.grilla button:disabled { background-color: #aaa; cursor: not-allowed; transform: none; }
+.vacio { grid-column: 1 / -1; text-align: center; padding: 20px; }
+
+/* Tabla y mapa de zonas */
+tbody tr.fila-activa { background-color: #ffe3bd; font-weight: bold; }
+.zona-info { font-weight: bold; color: var(--color-principal); }
+.mapa { position: relative; max-width: 700px; margin: 10px auto; }
+.mapa img { width: 100%; display: block; border-radius: 8px; }
+.mapa__zonas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.mapa__zonas g { cursor: pointer; outline: none; }
+.mapa__zonas rect { fill: transparent; stroke: transparent; stroke-width: 4; transition: fill 0.2s; }
+.mapa__zonas g:hover rect, .mapa__zonas g:focus rect { fill: rgba(168, 50, 36, 0.25); }
+.mapa__zonas g.activa rect { fill: rgba(168, 50, 36, 0.35); stroke: var(--color-principal); }
+
+/* Galería y SVG */
+.galeria { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.galeria .imagen { height: 160px; }
+
+/* Audio de bienvenida e imagen de inicio (solo multimedia, sin texto) */
+.bloque-audio { padding: 12px; }
+.bloque-audio audio { width: 100%; display: block; }
+.banner-inicio { margin-top: 20px; height: 140px; border-radius: 8px; overflow: hidden; border: 1px solid #e5d2c3; }
+.banner-inicio img { width: 100%; height: 100%; object-fit: cover; object-position: center 35%; display: block; }
+.svg-formas text { fill: white; font-size: 13px; font-weight: bold; pointer-events: none; }
+
+/* Formulario */
+.error { display: block; color: #b00020; min-height: 1.2em; margin-bottom: 6px; }
+input.invalido, select.invalido { border-color: #b00020; }
+input:focus, select:focus, textarea:focus { outline: 2px solid var(--color-secundario); }
+#resultado { margin-top: 12px; font-weight: bold; }
+
+/* Registro de propagación */
+.registro { background-color: #1f1a17; color: #eee; }
+.registro h2 { color: #ffd166; }
+.registro ol { font-family: Consolas, monospace; font-size: 0.85rem; max-height: 180px; overflow-y: auto; padding-left: 25px; }
+.registro .cap { color: #fbbf24; }
+.registro .bur { color: #34d399; }
+
+/* Carrito */
+.fondo { position: fixed; inset: 0; background-color: rgba(0, 0, 0, 0.5); z-index: 80; display: flex; justify-content: flex-end; }
+.fondo[hidden] { display: none; }
+.panel { width: min(420px, 100%); height: 100%; background-color: white; padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; animation: deslizar 0.25s; }
+@keyframes deslizar { from { transform: translateX(100%); } }
+.panel h2 { margin: 0; }
+.panel__cabecera { display: flex; justify-content: space-between; align-items: center; }
+.btn-icono { background: transparent; color: var(--color-texto); padding: 6px 10px; }
+.btn-icono:hover { background-color: #eee; transform: none; }
+.btn-sec { background-color: #7a6a5f; }
+.lista-carrito { list-style: none; flex: 1; min-height: 80px; }
+.item { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; padding: 10px 0; border-bottom: 1px solid #e5d2c3; }
+.item__cant { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; }
+.item__cant button { padding: 2px 10px; border-radius: 50%; }
+.item__cant .quitar { margin-left: auto; border-radius: 6px; background-color: #b00020; }
+.carrito-vacio { text-align: center; padding: 20px 0; }
+.cupon { display: flex; gap: 8px; }
+.cupon input { margin: 0; text-transform: uppercase; }
+.msg { min-height: 1.3em; margin: 4px 0; font-size: 0.9rem; }
+.msg.ok { color: #1b7a3e; }
+.msg.error { color: #b00020; }
+.totales div { display: flex; justify-content: space-between; padding: 2px 0; }
+.totales dt, .totales dd { margin: 0; }
+.totales .totales__final { font-size: 1.25rem; font-weight: bold; border-top: 2px solid var(--color-texto); margin-top: 6px; padding-top: 6px; }
+.acciones { display: flex; gap: 8px; margin-top: 10px; }
+.acciones button { flex: 1; }
+
+.btn-subir { position: fixed; right: 18px; bottom: 18px; width: 46px; height: 46px; padding: 0; border-radius: 50%; z-index: 60; }
+.avisos { position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 120; display: grid; gap: 8px; }
+.aviso-toast { background-color: #1f1a17; color: white; padding: 10px 18px; border-radius: 8px; animation: aparecer 0.3s; }
+@keyframes aparecer { from { opacity: 0; } }
+
+@media (max-width: 600px) {
+    body { padding: 10px; }
+    .nav-acciones input { width: 140px; }
+}

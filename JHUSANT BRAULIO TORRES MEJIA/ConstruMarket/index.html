@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <!-- METADATOS DEL DOCUMENTO -->
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="ConstruMarket: tienda online de materiales de construcción, herramientas y equipamiento para obras civiles y remodelaciones.">
+
+    <meta name="keywords"
+          content="materiales de construcción, cemento, fierro, herramientas, ladrillos, tienda online, carrito de compras">
+
+    <meta name="author"
+          content="ConstruMarket">
+
+    <title>ConstruMarket</title>
+
+    <!-- CONEXIÓN CON CSS EXTERNO -->
+    <link rel="stylesheet" href="estilos.css">
+</head>
+
+<body>
+
+    <!-- ==================================
+         1. ENCABEZADO
+    =================================== -->
+
+    <header id="inicio">
+
+        <h1>ConstruMarket</h1>
+
+        <p>
+            Materiales y herramientas de construcción para tu obra.
+        </p>
+
+        <!-- MENSAJE QUE CAMBIA CON UN TEMPORIZADOR -->
+        <p class="promo" id="promo">
+            Envío gratis en compras desde S/ 500
+        </p>
+
+        <!-- NAVEGACIÓN -->
+        <nav>
+            <ul>
+                <li><a href="#presentacion">Inicio</a></li>
+                <li><a href="#contenido">Productos</a></li>
+                <li><a href="#carrito">Carrito (<span id="contador">0</span>)</a></li>
+                <li><a href="#informacion">Presentaciones</a></li>
+                <li><a href="#formulario">Solicitar información</a></li>
+            </ul>
+        </nav>
+
+    </header>
+
+
+    <!-- ==================================
+         2. PRESENTACIÓN
+    =================================== -->
+
+    <section id="presentacion">
+
+        <h2>Todo para tu obra en un solo lugar</h2>
+
+        <p class="aviso">
+            Tienda online de materiales y herramientas de construcción.
+        </p>
+
+        <p>
+            ConstruMarket es una tienda virtual dedicada a la venta de
+            materiales de construcción, herramientas y equipamiento para
+            obras civiles y remodelaciones. Ofrecemos productos de calidad,
+            seguros y resistentes, dirigidos a ingenieros, contratistas y
+            personas que buscan insumos confiables para sus proyectos de
+            construcción y mejoras en el hogar.
+        </p>
+
+    </section>
+
+
+    <!-- ==================================
+         3. CONTENIDO PRINCIPAL
+    =================================== -->
+
+    <section id="contenido">
+
+        <h2>Productos destacados</h2>
+
+        <!-- BUSCADOR (eventos de teclado) -->
+        <div class="buscador">
+
+            <label for="buscador">Buscar producto:</label>
+
+            <input type="text"
+                   id="buscador"
+                   placeholder="Escribe: cemento, fierro, taladro... (atajo: tecla /)"
+                   autocomplete="off">
+
+            <p id="sin-resultados" hidden>
+                No se encontraron productos con ese nombre.
+            </p>
+
+        </div>
+
+        <div class="catalogo">
+
+            <!-- PRIMER BLOQUE DE CONTENIDO -->
+            <article id="cat-cemento">
+
+                <h3>Cemento y albañilería</h3>
+
+                <img src="imagenes/imagen-1.jpg"
+                     alt="Bolsas de cemento apiladas y cubiertas con un toldo"
+                     class="imagen">
+
+                <p>
+                    Cemento, ladrillos y arena para levantar muros, losas
+                    y acabados.
+                </p>
+
+                <div class="lista-productos" data-categoria="cemento"></div>
+
+            </article>
+
+
+            <!-- SEGUNDO BLOQUE DE CONTENIDO -->
+            <article id="cat-fierro">
+
+                <h3>Fierro y acero</h3>
+
+                <img src="imagenes/imagen-3.jpg"
+                     alt="Varillas de fierro corrugado amarradas en paquetes"
+                     class="imagen">
+
+                <p>
+                    Fierro corrugado y alambre para el refuerzo de columnas,
+                    vigas y cimientos.
+                </p>
+
+                <div class="lista-productos" data-categoria="fierro"></div>
+
+            </article>
+
+
+            <!-- TERCER BLOQUE DE CONTENIDO -->
+            <article id="cat-herramientas">
+
+                <h3>Herramientas y equipamiento</h3>
+
+                <img src="imagenes/imagen-2.jpg"
+                     alt="Taladro, nivel, casco y otras herramientas de construcción"
+                     class="imagen">
+
+                <p>
+                    Herramientas manuales, eléctricas y equipos de seguridad
+                    para trabajar en obra.
+                </p>
+
+                <div class="lista-productos" data-categoria="herramientas"></div>
+
+            </article>
+
+        </div>
+
+
+        <!-- INFORMACIÓN COMPLEMENTARIA -->
+        <aside class="bloque-fondo">
+
+            <h3>¿Buscas un insumo específico?</h3>
+
+            <p>
+                Usa el buscador del catálogo o el formulario para indicar qué
+                producto te interesa o realizar una consulta.
+            </p>
+
+        </aside>
+
+    </section>
+
+
+    <!-- ==================================
+         4. CARRITO DE COMPRAS
+         (JavaScript: DOM, eventos, clases)
+    =================================== -->
+
+    <section id="carrito">
+
+        <h2>Carrito de compras</h2>
+
+        <div class="tabla-scroll">
+
+            <table>
+
+                <caption>Resumen de tu pedido</caption>
+
+                <thead>
+
+                    <tr>
+                        <th>Producto</th>
+                        <th>Cantidad</th>
+                        <th>Precio unitario</th>
+                        <th>Subtotal</th>
+                        <th>Quitar</th>
+                    </tr>
+
+                </thead>
+
+                <tbody id="cuerpo-carrito"></tbody>
+
+                <tfoot>
+
+                    <tr>
+                        <td colspan="3">Subtotal</td>
+                        <td id="subtotal">S/ 0.00</td>
+                        <td></td>
+                    </tr>
+
+                    <tr>
+                        <td colspan="3">Descuento por cupón</td>
+                        <td id="descuento">- S/ 0.00</td>
+                        <td></td>
+                    </tr>
+
+                    <tr>
+                        <td colspan="3">Envío</td>
+                        <td id="envio">S/ 0.00</td>
+                        <td></td>
+                    </tr>
+
+                    <tr>
+                        <td colspan="3">Total (incluye IGV)</td>
+                        <td id="total">S/ 0.00</td>
+                        <td></td>
+                    </tr>
+
+                    <tr>
+                        <td colspan="3">IGV incluido (18 %)</td>
+                        <td id="igv">S/ 0.00</td>
+                        <td></td>
+                    </tr>
+
+                </tfoot>
+
+            </table>
+
+        </div>
+
+
+        <!-- CUPÓN Y ACCIONES -->
+        <div class="acciones-carrito">
+
+            <label for="cupon">Cupón (prueba CONSTRU10):</label>
+
+            <input type="text"
+                   id="cupon"
+                   placeholder="Código de cupón"
+                   autocomplete="off">
+
+            <button type="button" id="btnCupon">Aplicar cupón</button>
+
+        </div>
+
+        <div class="acciones-carrito">
+
+            <button type="button" id="btnFinalizar">Finalizar compra</button>
+
+            <button type="button" id="btnVaciar">Vaciar carrito</button>
+
+        </div>
+
+        <p class="mensaje-carrito" id="mensaje-carrito" role="status"></p>
+
+
+        <!-- PROPAGACIÓN DE EVENTOS -->
+        <aside>
+
+            <h3>Propagación de eventos</h3>
+
+            <p>
+                Haz clic en «Agregar» en el catálogo y revisa el orden en que
+                se ejecutan los eventos (captura, objetivo y burbujeo):
+            </p>
+
+            <ol id="registro-eventos">
+                <li>Aún no hay eventos registrados.</li>
+            </ol>
+
+        </aside>
+
+    </section>
+
+
+    <!-- ==================================
+         5. TABLA DE INFORMACIÓN
+         BLOQUE OPCIONAL
+    =================================== -->
+
+    <section id="informacion">
+
+        <h2>Catálogo y presentaciones</h2>
+
+        <table>
+
+            <caption>Productos de referencia</caption>
+
+            <thead>
+
+                <tr>
+                    <th>Categoría</th>
+                    <th>Producto</th>
+                    <th>Presentación y precio</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td rowspan="3">Cemento y albañilería</td>
+                    <td>Cemento Portland Tipo I</td>
+                    <td>Bolsa 42.5 kg · S/ 29.90</td>
+                </tr>
+
+                <tr>
+                    <td>Ladrillo King Kong 18 huecos</td>
+                    <td>Unidad · S/ 1.20</td>
+                </tr>
+
+                <tr>
+                    <td>Arena fina</td>
+                    <td>Metro cúbico · S/ 65.00</td>
+                </tr>
+
+                <tr>
+                    <td rowspan="3">Fierro y acero</td>
+                    <td>Fierro corrugado de 3/8"</td>
+                    <td>Varilla 9 m · S/ 21.50</td>
+                </tr>
+
+                <tr>
+                    <td>Fierro corrugado de 1/2"</td>
+                    <td>Varilla 9 m · S/ 38.90</td>
+                </tr>
+
+                <tr>
+                    <td>Alambre negro N.º 16</td>
+                    <td>Kilogramo · S/ 5.50</td>
+                </tr>
+
+                <tr>
+                    <td rowspan="3">Herramientas</td>
+                    <td>Taladro percutor 650 W</td>
+                    <td>Unidad · S/ 189.00</td>
+                </tr>
+
+                <tr>
+                    <td>Nivel de burbuja 60 cm</td>
+                    <td>Unidad · S/ 32.00</td>
+                </tr>
+
+                <tr>
+                    <td>Casco de seguridad</td>
+                    <td>Unidad · S/ 24.90</td>
+                </tr>
+
+            </tbody>
+
+            <tfoot>
+
+                <tr>
+                    <td colspan="2">Precios y disponibilidad</td>
+                    <td>Referenciales, consultar stock</td>
+                </tr>
+
+            </tfoot>
+
+        </table>
+
+    </section>
+
+
+    <!-- ==================================
+         6. IMÁGENES Y MULTIMEDIA
+         BLOQUE OPCIONAL
+    =================================== -->
+
+    <section id="recursos">
+
+        <h2>Galería y recursos</h2>
+
+        <!-- IMAGEN CON DESCRIPCIÓN -->
+        <figure>
+
+            <picture>
+
+                <source media="(min-width: 800px)"
+                        srcset="imagenes/imagen-grande.webp">
+
+                <source media="(min-width: 500px)"
+                        srcset="imagenes/imagen-mediana.jpg">
+
+                <img src="imagenes/imagen-principal.jpg"
+                     alt="Materiales de construcción: bloques, ladrillos, tubos y madera"
+                     class="imagen">
+
+            </picture>
+
+            <figcaption>
+                Materiales de construcción disponibles en ConstruMarket.
+            </figcaption>
+
+        </figure>
+
+
+        <!-- IMAGEN COMO ENLACE -->
+        <p>
+            <a href="#contenido">
+                Volver al catálogo de productos
+            </a>
+        </p>
+
+
+        <!-- PLANO DEL ALMACÉN -->
+        <h3>Almacén y despacho</h3>
+
+        <figure>
+
+            <img src="imagenes/mapa.jpg"
+                 alt="Plano del almacén con zonas de carga, descarga y artículos por rotación"
+                 class="imagen-mapa">
+
+            <figcaption>
+                Plano del almacén desde donde se preparan los pedidos.
+            </figcaption>
+
+        </figure>
+
+
+        <!-- REPRODUCTOR DE AUDIO -->
+        <h3>Audio de muestra</h3>
+
+        <audio controls>
+
+            <source src="audio/audio.mp3"
+                    type="audio/mpeg">
+
+            <source src="audio/audio.ogg"
+                    type="audio/ogg">
+
+            El navegador no soporta audio.
+
+        </audio>
+
+
+        <!-- SVG -->
+        <h3>Gráficos SVG</h3>
+
+        <svg width="100%" viewBox="0 0 420 160" style="max-width: 420px;">
+
+            <!-- Línea base -->
+            <line x1="10" y1="118" x2="410" y2="118"
+                  stroke="#cfc8bd"
+                  stroke-width="2"/>
+
+            <!-- Círculo -->
+            <circle class="forma-1"
+                    cx="70"
+                    cy="68"
+                    r="42"/>
+
+            <!-- Cuadrado con esquinas redondeadas -->
+            <rect class="forma-2"
+                  x="165"
+                  y="26"
+                  width="84"
+                  height="84"
+                  rx="14"/>
+
+            <!-- Rombo -->
+            <polygon class="forma-3"
+                     points="350,22 395,68 350,114 305,68"/>
+
+            <!-- Etiquetas -->
+            <text x="70" y="143">Calidad</text>
+            <text x="207" y="143">Seguridad</text>
+            <text x="350" y="143">Resistencia</text>
+
+        </svg>
+
+    </section>
+
+
+    <!-- ==================================
+         6.1 RESUMEN Y CÁLCULOS
+         (arrays, objetos, reduce, includes y funciones)
+    =================================== -->
+
+    <section id="resumen">
+
+        <h2>Resumen del catálogo</h2>
+
+        <h3>Arrays</h3>
+        <pre id="salida-arrays"></pre>
+
+        <h3>Objetos</h3>
+        <pre id="salida-objetos"></pre>
+
+        <h3>Categorías (forEach y DOM)</h3>
+        <ul id="listaCategorias"></ul>
+
+        <h3>Precios del catálogo (reduce)</h3>
+        <pre id="salida-reduce"></pre>
+
+        <h3>Búsqueda de productos (includes)</h3>
+        <pre id="salida-includes"></pre>
+
+        <h3>Encapsulamiento</h3>
+        <pre id="salida-encapsulamiento"></pre>
+
+        <h3>Calculadora de subtotal</h3>
+
+        <label for="precioCalc">Precio (S/):</label>
+        <input type="number" id="precioCalc" value="29.90" step="0.01" min="0">
+
+        <label for="cantidadCalc">Cantidad:</label>
+        <input type="number" id="cantidadCalc" value="10" min="1">
+
+        <button type="button" id="btnSubtotal">Calcular subtotal</button>
+        <p id="resultadoSubtotal">El subtotal aparecerá aquí.</p>
+
+        <h3>Calculadora de área de losa (función creciente)</h3>
+
+        <label for="ladoCalc">Lado de la losa (m):</label>
+        <input type="number" id="ladoCalc" value="4" step="0.1" min="0">
+
+        <button type="button" id="btnCuadrado">Calcular área</button>
+        <p id="resultadoCuadrado">El área aparecerá aquí.</p>
+
+        <h3>Fecha, saludo y color de fondo</h3>
+
+        <button type="button" id="btnFecha">Mostrar fecha</button>
+        <button type="button" id="btnSaludo">Saludar</button>
+        <button type="button" id="btnFondo">Cambiar color de fondo</button>
+        <p id="resultadoFecha"></p>
+
+    </section>
+
+
+    <!-- ==================================
+         7. FORMULARIO
+         BLOQUE OPCIONAL
+    =================================== -->
+
+    <section id="formulario">
+
+        <h2>Consulta sobre productos</h2>
+
+        <form action="#" method="get"
+              autocomplete="on">
+
+
+            <!-- DATOS PRINCIPALES -->
+            <fieldset>
+
+                <legend>Datos del cliente</legend>
+
+                <label for="nombre">Nombre:</label>
+
+                <input type="text"
+                       id="nombre"
+                       name="nombre"
+                       placeholder="Escribe tu nombre"
+                       required>
+
+
+                <label for="correo">Correo electrónico:</label>
+
+                <input type="email"
+                       id="correo"
+                       name="correo"
+                       placeholder="correo@ejemplo.com"
+                       required>
+
+            </fieldset>
+
+
+            <!-- SELECCIÓN DE OPCIONES -->
+            <fieldset>
+
+                <legend>Producto de interés</legend>
+
+                <label for="categoria">Categoría:</label>
+
+                <select id="categoria" name="categoria">
+
+                    <option value="">Seleccionar categoría</option>
+
+                    <option value="Cemento y albañilería">Cemento y albañilería</option>
+
+                    <option value="Fierro y acero">Fierro y acero</option>
+
+                    <option value="Herramientas y equipamiento">Herramientas y equipamiento</option>
+
+                </select>
+
+            </fieldset>
+
+
+            <!-- OPCIONES DE SELECCIÓN -->
+            <fieldset>
+
+                <legend>Modalidad de atención</legend>
+
+                <p>Selecciona una alternativa:</p>
+
+                <input type="radio"
+                       id="recojo"
+                       name="modalidad"
+                       value="recojo">
+
+                <label for="recojo">Consulta por recojo</label>
+
+                <input type="radio"
+                       id="envio-radio"
+                       name="modalidad"
+                       value="envio">
+
+                <label for="envio-radio">Consulta por envío</label>
+
+
+                <p>Otros productos de interés:</p>
+
+                <input type="checkbox"
+                       id="ladrillos"
+                       name="intereses"
+                       value="ladrillos">
+
+                <label for="ladrillos">Ladrillos</label>
+
+                <input type="checkbox"
+                       id="casco"
+                       name="intereses"
+                       value="casco">
+
+                <label for="casco">Casco de seguridad</label>
+
+            </fieldset>
+
+
+            <!-- MENSAJE -->
+            <fieldset>
+
+                <legend>Detalle de la consulta</legend>
+
+                <label for="mensaje">
+                    Indica qué producto necesitas o qué deseas consultar:
+                </label>
+
+                <textarea id="mensaje"
+                          name="mensaje"
+                          rows="4"
+                          cols="40"
+                          placeholder="Escribe aquí tu consulta..."
+                          maxlength="300"></textarea>
+
+            </fieldset>
+
+
+            <!-- AYUDA DEL CAMPO ACTIVO (eventos focus y blur) -->
+            <p id="ayuda-campo"></p>
+
+
+            <!-- ENVÍO -->
+            <button type="button" id="btnConsulta">
+                Mostrar consulta
+            </button>
+
+        </form>
+
+        <p id="resultado"></p>
+
+    </section>
+
+
+    <!-- ==================================
+         8. PIE DE PÁGINA
+    =================================== -->
+
+    <footer>
+
+        <p>
+            ConstruMarket
+        </p>
+
+        <p>
+            Tienda online de materiales y herramientas de construcción.
+        </p>
+
+        <p>
+            Trabajo grupal · Consolidado 2 · Integrantes: Torres Mejia Braulio
+        </p>
+
+        <a href="#inicio">Volver al inicio</a>
+
+    </footer>
+
+
+    <!-- MENSAJE EMERGENTE Y BOTÓN PARA SUBIR -->
+    <div id="toast" role="status" aria-live="polite"></div>
+
+    <button type="button" id="btnSubir" hidden>↑ Subir</button>
+
+
+    <!-- ==================================
+         9. JAVASCRIPT EXTERNO
+         Contenidos de la Unidad 2
+    =================================== -->
+
+    <script src="script.js"></script>
+
+</body>
+</html>

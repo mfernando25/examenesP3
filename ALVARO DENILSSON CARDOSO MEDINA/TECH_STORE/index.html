@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TECH STORE | Tienda Virtual</title>
+
+    <!-- Conectar archivo CSS -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Iconos -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- ENCABEZADO -->
+    <header class="header">
+        <div class="logo">
+            <i class="fa-solid fa-laptop"></i>
+            TECH STORE
+        </div>
+
+        <nav class="menu">
+            <a href="#inicio">Inicio</a>
+            <a href="#productos">Productos</a>
+            <a href="#carrito">Carrito</a>
+        </nav>
+
+        <div class="cart-icon" id="iconoCarrito">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span id="contadorCarrito">0</span>
+        </div>
+    </header>
+
+    <!-- PRESENTACIÓN -->
+    <section class="hero" id="inicio">
+        <div class="hero-content">
+            <h1>Bienvenido a TECH STORE</h1>
+            <p>La tecnología que necesitas está aquí.</p>
+            <a href="#productos" class="btn">
+                Ver productos
+            </a>
+        </div>
+    </section>
+
+    <!-- CATÁLOGO DE PRODUCTOS -->
+    <main class="container" id="productos">
+
+        <h2>Nuestros productos</h2>
+        <p class="subtitle">
+            Descubre nuestros productos tecnológicos.
+        </p>
+
+        <div class="product-grid" id="listaProductos">
+
+            <!-- JavaScript cargará los productos aquí -->
+
+        </div>
+
+    </main>
+
+    <!-- CARRITO DE COMPRAS -->
+    <section class="cart-section" id="carrito">
+
+        <h2>
+            <i class="fa-solid fa-cart-shopping"></i>
+            Mi carrito de compras
+        </h2>
+
+        <div id="contenidoCarrito">
+            <p>Tu carrito está vacío.</p>
+        </div>
+
+        <div class="cart-total">
+            <h3>Total: S/ <span id="totalCompra">0.00</span></h3>
+
+            <button id="btnComprar" class="btn">
+                Finalizar compra
+            </button>
+        </div>
+
+    </section>
+
+    <!-- PIE DE PÁGINA -->
+    <footer class="footer">
+        <p>© 2026 TECH STORE - Todos los derechos reservados.</p>
+        <p>Tu tienda virtual de tecnología.</p>
+    </footer>
+
+    <!-- CONECTAR JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>

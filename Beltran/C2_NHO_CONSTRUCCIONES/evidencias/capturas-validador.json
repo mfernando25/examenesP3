@@ -1,0 +1,37 @@
+[
+  {
+    "archivo": "index.html",
+    "url": "https://validator.w3.org/nu/#file",
+    "texto": "Nu Html Checker\n\nThis tool is an ongoing experiment in better HTML checking, and its behavior remains subject to change\n\nShowing results for index.html (checked with vnu 26.11.14)\nChecker Input\n\nShow\nsource\noutline\nimage report\nerrors & warnings only\n\nCheck by\naddress\nfile upload\ntext input\nUploaded files with .xhtml or .xht extensions are parsed using the XML parser.\n\nDocument checking completed. No errors or warnings to show.\n\nUsed the HTML parser.\n\nTotal execution time 8 milliseconds.\n\nAbout this checker • Report an issue"
+  },
+  {
+    "archivo": "nosotros.html",
+    "url": "https://validator.w3.org/nu/#file",
+    "texto": "Nu Html Checker\n\nThis tool is an ongoing experiment in better HTML checking, and its behavior remains subject to change\n\nShowing results for nosotros.html (checked with vnu 26.11.14)\nChecker Input\n\nShow\nsource\noutline\nimage report\nerrors & warnings only\n\nCheck by\naddress\nfile upload\ntext input\nUploaded files with .xhtml or .xht extensions are parsed using the XML parser.\n\nDocument checking completed. No errors or warnings to show.\n\nUsed the HTML parser.\n\nTotal execution time 7 milliseconds.\n\nAbout this checker • Report an issue"
+  },
+  {
+    "archivo": "proyectos.html",
+    "url": "https://validator.w3.org/nu/#file",
+    "texto": "Nu Html Checker\n\nThis tool is an ongoing experiment in better HTML checking, and its behavior remains subject to change\n\nShowing results for proyectos.html (checked with vnu 26.11.14)\nChecker Input\n\nShow\nsource\noutline\nimage report\nerrors & warnings only\n\nCheck by\naddress\nfile upload\ntext input\nUploaded files with .xhtml or .xht extensions are parsed using the XML parser.\n\nDocument checking completed. No errors or warnings to show.\n\nUsed the HTML parser.\n\nTotal execution time 8 milliseconds.\n\nAbout this checker • Report an issue"
+  },
+  {
+    "archivo": "servicios.html",
+    "url": "https://validator.w3.org/nu/#file",
+    "texto": "Nu Html Checker\n\nThis tool is an ongoing experiment in better HTML checking, and its behavior remains subject to change\n\nShowing results for servicios.html (checked with vnu 26.11.14)\nChecker Input\n\nShow\nsource\noutline\nimage report\nerrors & warnings only\n\nCheck by\naddress\nfile upload\ntext input\nUploaded files with .xhtml or .xht extensions are parsed using the XML parser.\n\nDocument checking completed. No errors or warnings to show.\n\nUsed the HTML parser.\n\nTotal execution time 6 milliseconds.\n\nAbout this checker • Report an issue"
+  },
+  {
+    "archivo": "contacto.html",
+    "url": "https://validator.w3.org/nu/#file",
+    "texto": "Nu Html Checker\n\nThis tool is an ongoing experiment in better HTML checking, and its behavior remains subject to change\n\nShowing results for contacto.html (checked with vnu 26.11.14)\nChecker Input\n\nShow\nsource\noutline\nimage report\nerrors & warnings only\n\nCheck by\naddress\nfile upload\ntext input\nUploaded files with .xhtml or .xht extensions are parsed using the XML parser.\n\nDocument checking completed. No errors or warnings to show.\n\nUsed the HTML parser.\n\nTotal execution time 7 milliseconds.\n\nAbout this checker • Report an issue"
+  },
+  {
+    "archivo": "solicitud.html",
+    "url": "https://validator.w3.org/nu/#file",
+    "texto": "Nu Html Checker\n\nThis tool is an ongoing experiment in better HTML checking, and its behavior remains subject to change\n\nShowing results for solicitud.html (checked with vnu 26.11.14)\nChecker Input\n\nShow\nsource\noutline\nimage report\nerrors & warnings only\n\nCheck by\naddress\nfile upload\ntext input\nUploaded files with .xhtml or .xht extensions are parsed using the XML parser.\n\nDocument checking completed. No errors or warnings to show.\n\nUsed the HTML parser.\n\nTotal execution time 4 milliseconds.\n\nAbout this checker • Report an issue"
+  },
+  {
+    "archivo": "css/estilos.css",
+    "url": "https://validator.w3.org/nu/#file",
+    "texto": "Nu Html Checker\n\nThis tool is an ongoing experiment in better HTML checking, and its behavior remains subject to change\n\nShowing results for estilos.css (checked with vnu 26.11.14)\nChecker Input\n\nShow\nsource\noutline\nimage report\nerrors & warnings only\n\nCheck by\naddress\nfile upload\ntext input\nUploaded files with .xhtml or .xht extensions are parsed using the XML parser.\n\nDocument checking completed. No errors or warnings to show.\n\nTotal execution time 63 milliseconds.\n\nAbout this checker • Report an issue"
+  }
+]

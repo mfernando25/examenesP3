@@ -1,0 +1,300 @@
+{
+  "comprobaciones": [
+    {
+      "pagina": "index.html",
+      "ancho": 1440,
+      "titulo": "Inicio | Construcciones Torres S.A.",
+      "h1": 1,
+      "desbordamiento": false,
+      "imagenes": [],
+      "comentarios": false,
+      "scripts": 0,
+      "navegacion": "Inicio"
+    },
+    {
+      "pagina": "nosotros.html",
+      "ancho": 1440,
+      "titulo": "Nosotros | Construcciones Torres S.A.",
+      "h1": 1,
+      "desbordamiento": false,
+      "imagenes": [],
+      "comentarios": false,
+      "scripts": 0,
+      "navegacion": "Nosotros"
+    },
+    {
+      "pagina": "proyectos.html",
+      "ancho": 1440,
+      "titulo": "Proyectos | Construcciones Torres S.A.",
+      "h1": 1,
+      "desbordamiento": false,
+      "imagenes": [],
+      "comentarios": false,
+      "scripts": 0,
+      "navegacion": "Proyectos"
+    },
+    {
+      "pagina": "servicios.html",
+      "ancho": 1440,
+      "titulo": "Servicios | Construcciones Torres S.A.",
+      "h1": 1,
+      "desbordamiento": false,
+      "imagenes": [],
+      "comentarios": false,
+      "scripts": 0,
+      "navegacion": "Servicios"
+    },
+    {
+      "pagina": "contacto.html",
+      "ancho": 1440,
+      "titulo": "Contacto | Construcciones Torres S.A.",
+      "h1": 1,
+      "desbordamiento": false,
+      "imagenes": [],
+      "comentarios": false,
+      "scripts": 0,
+      "navegacion": "Contacto"
+    },
+    {
+      "pagina": "solicitud.html",
+      "ancho": 1440,
+      "titulo": "Formulario completado | Construcciones Torres S.A.",
+      "h1": 1,
+      "desbordamiento": false,
+      "imagenes": [],
+      "comentarios": false,
+      "scripts": 0,
+      "navegacion": "Contacto"
+    },
+    {
+      "pagina": "index.html",
+      "ancho": 768,
+      "titulo": "Inicio | Construcciones Torres S.A.",
+      "h1": 1,
+      "desbordamiento": false,
+      "imagenes": [],
+      "comentarios": false,
+      "scripts": 0,
+      "navegacion": "Inicio"
+    },
+    {
+      "pagina": "nosotros.html",
+      "ancho": 768,
+      "titulo": "Nosotros | Construcciones Torres S.A.",
+      "h1": 1,
+      "desbordamiento": false,
+      "imagenes": [],
+      "comentarios": false,
+      "scripts": 0,
+      "navegacion": "Nosotros"
+    },
+    {
+      "pagina": "proyectos.html",
+      "ancho": 768,
+      "titulo": "Proyectos | Construcciones Torres S.A.",
+      "h1": 1,
+      "desbordamiento": false,
+      "imagenes": [],
+      "comentarios": false,
+      "scripts": 0,
+      "navegacion": "Proyectos"
+    },
+    {
+      "pagina": "servicios.html",
+      "ancho": 768,
+      "titulo": "Servicios | Construcciones Torres S.A.",
+      "h1": 1,
+      "desbordamiento": false,
+      "imagenes": [],
+      "comentarios": false,
+      "scripts": 0,
+      "navegacion": "Servicios"
+    },
+    {
+      "pagina": "contacto.html",
+      "ancho": 768,
+      "titulo": "Contacto | Construcciones Torres S.A.",
+      "h1": 1,
+      "desbordamiento": false,
+      "imagenes": [],
+      "comentarios": false,
+      "scripts": 0,
+      "navegacion": "Contacto"
+    },
+    {
+      "pagina": "solicitud.html",
+      "ancho": 768,
+      "titulo": "Formulario completado | Construcciones Torres S.A.",
+      "h1": 1,
+      "desbordamiento": false,
+      "imagenes": [],
+      "comentarios": false,
+      "scripts": 0,
+      "navegacion": "Contacto"
+    },
+    {
+      "pagina": "index.html",
+      "ancho": 390,
+      "titulo": "Inicio | Construcciones Torres S.A.",
+      "h1": 1,
+      "desbordamiento": false,
+      "imagenes": [],
+      "comentarios": false,
+      "scripts": 0,
+      "navegacion": "Inicio"
+    },
+    {
+      "pagina": "nosotros.html",
+      "ancho": 390,
+      "titulo": "Nosotros | Construcciones Torres S.A.",
+      "h1": 1,
+      "desbordamiento": false,
+      "imagenes": [],
+      "comentarios": false,
+      "scripts": 0,
+      "navegacion": "Nosotros"
+    },
+    {
+      "pagina": "proyectos.html",
+      "ancho": 390,
+      "titulo": "Proyectos | Construcciones Torres S.A.",
+      "h1": 1,
+      "desbordamiento": false,
+      "imagenes": [],
+      "comentarios": false,
+      "scripts": 0,
+      "navegacion": "Proyectos"
+    },
+    {
+      "pagina": "servicios.html",
+      "ancho": 390,
+      "titulo": "Servicios | Construcciones Torres S.A.",
+      "h1": 1,
+      "desbordamiento": false,
+      "imagenes": [],
+      "comentarios": false,
+      "scripts": 0,
+      "navegacion": "Servicios"
+    },
+    {
+      "pagina": "contacto.html",
+      "ancho": 390,
+      "titulo": "Contacto | Construcciones Torres S.A.",
+      "h1": 1,
+      "desbordamiento": false,
+      "imagenes": [],
+      "comentarios": false,
+      "scripts": 0,
+      "navegacion": "Contacto"
+    },
+    {
+      "pagina": "solicitud.html",
+      "ancho": 390,
+      "titulo": "Formulario completado | Construcciones Torres S.A.",
+      "h1": 1,
+      "desbordamiento": false,
+      "imagenes": [],
+      "comentarios": false,
+      "scripts": 0,
+      "navegacion": "Contacto"
+    },
+    {
+      "pagina": "index.html",
+      "ancho": 320,
+      "titulo": "Inicio | Construcciones Torres S.A.",
+      "h1": 1,
+      "desbordamiento": false,
+      "imagenes": [],
+      "comentarios": false,
+      "scripts": 0,
+      "navegacion": "Inicio"
+    },
+    {
+      "pagina": "nosotros.html",
+      "ancho": 320,
+      "titulo": "Nosotros | Construcciones Torres S.A.",
+      "h1": 1,
+      "desbordamiento": false,
+      "imagenes": [],
+      "comentarios": false,
+      "scripts": 0,
+      "navegacion": "Nosotros"
+    },
+    {
+      "pagina": "proyectos.html",
+      "ancho": 320,
+      "titulo": "Proyectos | Construcciones Torres S.A.",
+      "h1": 1,
+      "desbordamiento": false,
+      "imagenes": [],
+      "comentarios": false,
+      "scripts": 0,
+      "navegacion": "Proyectos"
+    },
+    {
+      "pagina": "servicios.html",
+      "ancho": 320,
+      "titulo": "Servicios | Construcciones Torres S.A.",
+      "h1": 1,
+      "desbordamiento": false,
+      "imagenes": [],
+      "comentarios": false,
+      "scripts": 0,
+      "navegacion": "Servicios"
+    },
+    {
+      "pagina": "contacto.html",
+      "ancho": 320,
+      "titulo": "Contacto | Construcciones Torres S.A.",
+      "h1": 1,
+      "desbordamiento": false,
+      "imagenes": [],
+      "comentarios": false,
+      "scripts": 0,
+      "navegacion": "Contacto"
+    },
+    {
+      "pagina": "solicitud.html",
+      "ancho": 320,
+      "titulo": "Formulario completado | Construcciones Torres S.A.",
+      "h1": 1,
+      "desbordamiento": false,
+      "imagenes": [],
+      "comentarios": false,
+      "scripts": 0,
+      "navegacion": "Contacto"
+    }
+  ],
+  "formulario": {
+    "vacioRechazado": true,
+    "correoInvalidoRechazado": true,
+    "recorridoCompleto": true
+  },
+  "enlaces": [
+    {
+      "pagina": "contacto.html",
+      "recursos": 16
+    },
+    {
+      "pagina": "index.html",
+      "recursos": 30
+    },
+    {
+      "pagina": "nosotros.html",
+      "recursos": 19
+    },
+    {
+      "pagina": "proyectos.html",
+      "recursos": 29
+    },
+    {
+      "pagina": "servicios.html",
+      "recursos": 20
+    },
+    {
+      "pagina": "solicitud.html",
+      "recursos": 17
+    }
+  ],
+  "errores": []
+}

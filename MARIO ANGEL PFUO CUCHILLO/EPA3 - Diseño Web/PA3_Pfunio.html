@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <!-- METADATOS DEL DOCUMENTO -->
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Portal educativo y biblioteca crítica sobre Filosofía de la Tecnología, Ética en la IA y las tesis de Miklos Lukacs">
+
+    <meta name="keywords"
+          content="Miklos Lukacs, Neo-ente, Transhumanismo, Ética en la IA, Sesgos Algorítmicos, Caja Negra">
+
+    <meta name="author"
+          content="Mario Angel Pfuño Cuchillo">
+
+    <title>Filosofía de la Tecnología y Ética en la IA | Miklos Lukacs</title>
+
+    <!-- CONEXIÓN CON CSS EXTERNO -->
+    <link rel="stylesheet" href="PA3_Pfunio.css">
+    <script src="PA3_Pfunio.js" defer></script>
+</head>
+
+<body>
+
+    <!-- ==================================
+1. ENCABEZADO
+    =================================== -->
+
+    <header id="inicio">
+
+        <h1>Filosofía de la Tecnología y Ética en la IA</h1>
+
+        <p>
+            Portal académico y divulgación crítica sobre el impacto social de la IA, el transhumanismo y el "neo-ente" de Miklos Lukacs.
+        </p>
+
+        <!-- NAVEGACIÓN -->
+        <nav>
+            <ul>
+                <li><a href="#presentacion">Inicio</a></li>
+                <li><a href="#contenido">Catálogo y Carrito</a></li>
+                <li><a href="#informacion">Tesis de Lukacs</a></li>
+                <li><a href="#recursos">Multimedia</a></li>
+                <li><a href="#formulario">Contacto</a></li>
+                <li><a href="#panel-carrito">Carrito (<span id="contador-carrito">0</span>)</a></li>
+            </ul>
+        </nav>
+
+    </header>
+
+
+    <!-- ==================================
+2. PRESENTACIÓN
+    =================================== -->
+
+    <section id="presentacion">
+
+        <h2>Progreso técnico sin moral: La advertencia del siglo XXI</h2>
+
+        <p>
+            A partir de los planteamientos de <strong>Miklos Lukacs de Pereny</strong> en filosofía de la tecnología y ética aplicada, este espacio analiza por qué el avance computacional y material no equivale automáticamente a un progreso moral.
+        </p>
+
+        <p class="aviso">
+            Reflexionamos sobre la convergencia entre inteligencia artificial, edición genética y robótica, la opacidad de los algoritmos de "caja negra" y el riesgo del <strong>"neo-ente"</strong>: la disolución de la esencia biológica y ontológica del ser humano.
+        </p>
+
+        <p id="estado-scroll" class="barra-lectura">Progreso de lectura: 0%</p>
+
+    </section>
+
+
+    <!-- ==================================
+3. CONTENIDO PRINCIPAL
+    =================================== -->
+
+    <section id="contenido">
+
+        <h2>Biblioteca Crítica y Carrito de Recursos</h2>
+
+        <!-- PRIMER BLOQUE DE CONTENIDO -->
+        <article>
+
+            <h3>Buscador y Ejes de Reflexión</h3>
+
+            <label for="buscador">Buscar publicación o seminario:</label>
+            <input type="text" id="buscador" placeholder="Escribe: Neo-ente, Caja negra, Transhumanismo, Sesgos...">
+
+            <div class="filtros-lista">
+                <button type="button" class="btn-filtro activo" data-categoria="Todos">Todos</button>
+                <button type="button" class="btn-filtro" data-categoria="Transhumanismo y Neo-ente">Transhumanismo y Neo-ente</button>
+                <button type="button" class="btn-filtro" data-categoria="Caja Negra y Transparencia">Caja Negra y Transparencia</button>
+                <button type="button" class="btn-filtro" data-categoria="Sesgos y Control Social">Sesgos y Control Social</button>
+            </div>
+
+            <div id="contenedor-productos" class="grid-productos"></div>
+
+        </article>
+
+
+        <!-- SEGUNDO BLOQUE DE CONTENIDO -->
+        <article>
+
+            <h3>Síntesis de Recursos Audiovisuales</h3>
+
+            <p>
+                Para Miklos Lukacs, la inteligencia artificial debe concebirse como un complemento bajo criterio humano y nunca como un sustituto moral. Quienes desarrollamos software tenemos el deber ético de evitar sistemas opacos donde las personas sean tratadas como simples datos o recursos.
+            </p>
+
+            <a href="#informacion">
+                Ver matriz de tesis filosóficas
+            </a>
+
+        </article>
+
+
+        <!-- INFORMACIÓN COMPLEMENTARIA -->
+        <aside id="panel-carrito">
+
+            <h3>Carrito de Inscripción y Lectura</h3>
+
+            <p id="mensaje-temporizador" class="aviso">
+                Beneficio académico: lleva 3 o más recursos y obtén descuento creciente.
+            </p>
+
+            <div id="lista-carrito">
+                <p>Tu carrito está vacío. Selecciona un recurso del catálogo.</p>
+            </div>
+
+            <div id="resumen-carrito">
+                <p><strong>Subtotal:</strong> S/ <span id="subtotal">0.00</span></p>
+                <p><strong>Descuento creciente:</strong> S/ <span id="descuento">0.00</span></p>
+                <p><strong>Total a pagar:</strong> S/ <span id="total">0.00</span></p>
+
+                <button type="button" id="btn-vaciar">Vaciar Carrito</button>
+                <button type="button" id="btn-comprar">Confirmar Pedido</button>
+            </div>
+
+            <p id="notificacion-compra"></p>
+
+        </aside>
+
+    </section>
+
+
+    <!-- ==================================
+4. TABLA DE INFORMACIÓN
+         BLOQUE OPCIONAL
+    =================================== -->
+
+    <section id="informacion">
+
+        <h2>Información y registros</h2>
+
+        <table>
+
+            <caption>Conceptos clave de Miklos Lukacs sobre IA y Filosofía de la Tecnología</caption>
+
+            <thead>
+
+                <tr>
+                    <th>Dimensión</th>
+                    <th>Concepto de Lukacs</th>
+                    <th>Implicancia Ética en Sistemas</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td rowspan="2">Condición Humana</td>
+                    <td>El "Neo-ente"</td>
+                    <td>La convergencia entre IA y edición genética amenaza con diluir la naturaleza ontológica del ser humano.</td>
+                </tr>
+
+                <tr>
+                    <td>Complemento vs. Sustituto</td>
+                    <td>La IA debe asistir el trabajo humano, nunca reemplazar la autonomía ni el juicio moral.</td>
+                </tr>
+
+                <tr>
+                    <td>Transparencia IA</td>
+                    <td>Algoritmos de "Caja Negra"</td>
+                    <td>La opacidad algorítmica impide auditar decisiones críticas y reduce al ciudadano a un recurso monetizable.</td>
+                </tr>
+
+            </tbody>
+
+            <tfoot>
+
+                <tr>
+                    <td colspan="2">Total de registros</td>
+                    <td>3</td>
+                </tr>
+
+            </tfoot>
+
+        </table>
+
+    </section>
+
+
+    <!-- ==================================
+5. IMÁGENES Y MULTIMEDIA
+         BLOQUE OPCIONAL
+    =================================== -->
+
+    <section id="recursos">
+
+        <h2>Galería y recursos</h2>
+
+        <!-- IMAGEN CON DESCRIPCIÓN -->
+        <figure>
+
+            <picture>
+
+                <source media="(min-width: 800px)"
+                        src="Imagenes/imagen-grande.png">
+
+                <source media="(min-width: 500px)"
+                        src="Imagenes/imagen-mediana.png">
+
+                <img src="Imagenes/imagen-principal.png"
+                     alt="Representación visual sobre ética humana frente a la inteligencia artificial"
+                     class="imagen">
+
+            </picture>
+
+             <figcaption>
+                El dilema ético contemporáneo: progreso técnico frente a responsabilidad moral humana.
+            </figcaption>
+
+            <p class="parrafitoEnlaces">Visita estos enlaces de interés en plataformas externas:</p>
+            <ul>
+                <li><a href="https://www.youtube.com/watch?v=xLWMZwmSKW4&amp;t=2490s">Inteligencia Artificial</a></li>
+                <li><a href="https://www.youtube.com/watch?v=CP1vlzMiT0c&amp;t=271s">El concepto de Cyborg</a></li>
+                <li><a href="https://www.youtube.com/watch?v=EMwbFIZYEL0&amp;t=301s">La condición del Humano</a></li>
+            </ul>
+
+
+        </figure>
+
+
+        <!-- IMAGEN COMO ENLACE -->
+        <p>
+            <a href="#presentacion">
+                Volver a la presentación
+            </a>
+        </p>
+
+
+        <!-- REPRODUCTOR DE AUDIO -->
+        <h3>Recurso de audio</h3>
+
+        <audio controls>
+
+            <source src="Audio/audio1.ogg"
+                    type="audio/mpeg">
+
+            <source src="Audio/audio2.ogg"
+                    type="audio/ogg">
+
+            El navegador no soporta audio.
+
+        </audio>
+
+
+        <!-- SVG -->
+<h3>Gráficos SVG</h3>
+
+<svg width="320" height="120">
+
+    <!-- Círculo -->
+    <circle cx="50"
+            cy="60"
+            r="40"
+            fill="red"/>
+
+    <!-- Cuadrado -->
+    <rect x="110"
+          y="20"
+          width="80"
+          height="80"
+          fill="blue"/>
+
+    <!-- Rombo -->
+    <polygon points="260,20 300,60 260,100 220,60"
+             fill="purple"/>
+
+</svg>
+
+    </section>
+
+
+    <!-- ==================================
+6. FORMULARIO
+         BLOQUE OPCIONAL
+    =================================== -->
+
+    <section id="formulario">
+
+        <h2>Formulario de contacto o registro</h2>
+
+        <form id="form-debate" action="#" method="get"
+              autocomplete="on">
+
+
+            <!-- DATOS PRINCIPALES -->
+            <fieldset>
+
+                <legend>Datos personales</legend>
+
+                <label for="nombre">Nombre:</label>
+
+                <input type="text"
+                       id="nombre"
+                       name="nombre"
+                       placeholder="Escribe tu nombre"
+                       required>
+
+
+                <label for="correo">Correo electrónico:</label>
+
+                <input type="email"
+                       id="correo"
+                       name="correo"
+                       placeholder="correo@ejemplo.com"
+                       required>
+
+            </fieldset>
+
+
+            <!-- SELECCIÓN DE OPCIONES -->
+            <fieldset>
+
+                <legend>Selecciona una opción</legend>
+
+                <label for="categoria">Eje temático de Miklos Lukacs:</label>
+
+                <select id="categoria" name="categoria" required>
+
+                    <option value="">Seleccionar</option>
+
+                    <option value="neo-ente">Transhumanismo y el "Neo-ente"</option>
+
+                    <option value="caja-negra">Algoritmos de "Caja Negra"</option>
+
+                    <option value="progreso-moral">Progreso técnico vs. progreso moral</option>
+
+                </select>
+
+            </fieldset>
+
+
+            <!-- OPCIONES DE SELECCIÓN -->
+            <fieldset>
+
+                <legend>Preferencias</legend>
+
+                <p>Postura frente a la Inteligencia Artificial:</p>
+
+                <input type="radio"
+                       id="opcion-a"
+                       name="alternativa"
+                       value="complemento"
+                       checked>
+
+                <label for="opcion-a">Herramienta complementaria al humano</label>
+
+                <input type="radio"
+                       id="opcion-b"
+                       name="alternativa"
+                       value="sustituto">
+
+                <label for="opcion-b">Automatización autónoma delegada</label>
+
+
+                <p>Selecciona tus intereses:</p>
+
+                <input type="checkbox"
+                       id="interes-1"
+                       name="intereses"
+                       value="ensayos">
+
+                <label for="interes-1">Ensayos filosóficos</label>
+
+                <input type="checkbox"
+                       id="interes-2"
+                       name="intereses"
+                       value="seminarios">
+
+                <label for="interes-2">Seminarios críticos</label>
+
+            </fieldset>
+
+
+            <!-- MENSAJE -->
+            <fieldset>
+
+                <legend>Mensaje</legend>
+
+                <label for="mensaje">
+                    Escribe tu reflexión ética:
+                </label>
+
+                <textarea id="mensaje"
+                          name="mensaje"
+                          rows="4"
+                          cols="40"
+                          placeholder="Escribe aquí..."
+                          maxlength="300"
+                          required></textarea>
+
+            </fieldset>
+
+
+            <!-- ENVÍO -->
+            <button type="submit">
+                Enviar información
+            </button>
+
+            <p id="respuesta-formulario"></p>
+
+        </form>
+
+    </section>
+
+
+    <!-- ==================================
+7. PIE DE PÁGINA
+    =================================== -->
+
+    <footer>
+
+        <p>
+            Filosofía de la Tecnología y Ética en la IA - 2026
+        </p>
+
+        <p>
+            Mario Angel Pfuño Cuchillo — Ingeniería de Sistemas e Informática.
+        </p>
+
+        <a href="#inicio">Volver al inicio</a>
+
+    </footer>
+
+</body>
+</html>
