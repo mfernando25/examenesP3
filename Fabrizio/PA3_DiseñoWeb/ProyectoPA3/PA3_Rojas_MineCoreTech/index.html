@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MineCore Tech Store: Tienda online de tecnología minera 4.0, telemetría IoT, drones de inspección y seguridad operacional con carrito interactivo.">
+    <meta name="keywords" content="mineria 4.0, telemetria IoT, seguridad minera, drones mineros, comercio electronico, carrito de compras, MineCore Tech Store">
+    <meta name="author" content="Fabrizio Angel Jessy Rojas Rojas">
+    <title>MineCore Tech Store | Tecnología Minera 4.0 y Telemetría IoT</title>
+    <link rel="stylesheet" href="css/estilos.css">
+    <script src="js/app.js" defer></script>
+</head>
+<body data-tema="claro">
+    <!-- Barra superior de progreso de lectura (evento scroll) -->
+    <div class="barra-progreso-contenedor" aria-hidden="true">
+        <div id="barra-progreso" class="barra-progreso"></div>
+    </div>
+
+    <!-- ==================================
+         1. ENCABEZADO Y NAVEGACIÓN FIJA
+    =================================== -->
+    <header id="inicio" class="cabecera-fija">
+        <div class="contenedor cabecera-superior">
+            <a href="#inicio" class="marca" aria-label="Inicio de MineCore Tech Store">
+                <svg class="logo-svg" viewBox="0 0 48 48" width="40" height="40" aria-hidden="true">
+                    <rect x="4" y="4" width="40" height="40" rx="8" fill="#0F172A"></rect>
+                    <polygon points="10,34 24,12 38,34" fill="#D97706"></polygon>
+                    <circle cx="24" cy="27" r="5" fill="#F8FAFC"></circle>
+                </svg>
+                <div class="marca-textos">
+                    <h1 class="marca-titulo">MineCore Tech Store</h1>
+                    <p class="marca-subtitulo">Tecnología Minera 4.0 &bull; Telemetría IoT y Seguridad Operacional</p>
+                </div>
+            </a>
+
+            <!-- Buscador interactivo en vivo (eventos input / keydown / focus / blur) -->
+            <div class="buscador-wrapper" role="search">
+                <label for="buscador-productos" class="sr-only">Buscar equipos mineros por nombre, SKU o categoría</label>
+                <input type="search"
+                       id="buscador-productos"
+                       class="buscador-input"
+                       placeholder="Buscar sensores, cascos, drones... (Ctrl + K)"
+                       autocomplete="off"
+                       aria-autocomplete="list"
+                       aria-controls="sugerencias-busqueda">
+                <ul id="sugerencias-busqueda" class="sugerencias-lista" role="listbox" hidden></ul>
+            </div>
+
+            <!-- Acciones rápidas de usuario -->
+            <div class="acciones-cabecera">
+                <button type="button" id="btn-tema" class="btn-icono" aria-pressed="false" title="Alternar modo claro y oscuro">
+                    <span id="icono-tema" aria-hidden="true">&#9790;</span>
+                    <span class="btn-texto-corto">Modo Oscuro</span>
+                </button>
+
+                <button type="button" id="btn-solo-favoritos" class="btn-icono" aria-pressed="false" title="Filtrar equipos favoritos">
+                    <span aria-hidden="true">&#9733;</span>
+                    <span class="btn-texto-corto">Favoritos</span>
+                    <span id="badge-favoritos" class="badge-contador">0</span>
+                </button>
+
+                <button type="button" id="btn-abrir-carrito" class="btn-carrito" aria-controls="carrito-drawer" aria-expanded="false">
+                    <span aria-hidden="true">&#128722;</span>
+                    <span>Carrito</span>
+                    <span id="badge-carrito" class="badge-contador badge-alerta">0</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- NAVEGACIÓN PRINCIPAL -->
+        <nav class="nav-principal" aria-label="Navegación principal">
+            <ul class="nav-lista contenedor">
+                <li><a href="#presentacion">Inicio</a></li>
+                <li><a href="#contenido">Catálogo 4.0</a></li>
+                <li><a href="#informacion">Logística y Tarifas</a></li>
+                <li><a href="#recursos">Cobertura y Recursos</a></li>
+                <li><a href="#formulario">Cotización Especial</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="contenido-principal" class="contenedor">
+        <!-- ==================================
+             2. PRESENTACIÓN / HERO RESPONSIVO
+        =================================== -->
+        <section id="presentacion" class="seccion-hero">
+            <div class="banner-temporizador" id="banner-temporizador" role="status" aria-live="polite">
+                <span class="etiqueta-live">DESPACHO PRIORITARIO A UNIDAD MINERA</span>
+                <p>Corte logístico del día hacia corredores mineros en: <strong id="contador-despacho">04:59:59</strong> &bull; Usa el cupón <code>MINERIA40</code> (10% dto.)</p>
+            </div>
+
+            <div class="hero-grid">
+                <div class="hero-info">
+                    <h2>Equipamiento Inteligente para Operaciones Mineras de Alto Rendimiento</h2>
+                    <p>
+                        Comercializamos hardware industrial certificado para monitoreo geotécnico, telemetría de gases,
+                        comunicaciones subterráneas LoRaWAN e inspección aérea autónoma con cálculo transparente de IGV y flete regional.
+                    </p>
+                    <p class="aviso">
+                        Todos los equipos incluyen protocolo de prueba en fábrica, garantía corporativa y despacho asegurado a campamentos en alta montaña.
+                    </p>
+                    <div class="hero-acciones">
+                        <a href="#contenido" id="btn-explorar-catalogo" class="btn-cta">Explorar Catálogo Técnico</a>
+                        <a href="#informacion" id="btn-ver-tarifas" class="btn-secundario">Ver Tarifas por Corredor</a>
+                    </div>
+                </div>
+
+                <!-- Imagen responsiva obligatoria del esqueleto -->
+                <figure class="hero-figura">
+                    <picture>
+                        <source media="(min-width: 800px)" srcset="imagenes/imagen-grande.webp">
+                        <source media="(min-width: 500px)" srcset="imagenes/imagen-mediana.jpg">
+                        <img src="imagenes/imagen-principal.jpg"
+                             alt="Operación minera moderna equipada con sensores de telemetría IoT y tecnología 4.0"
+                             class="imagen imagen-hero">
+                    </picture>
+                    <figcaption>
+                        Infraestructura inteligente de monitoreo remoto y despacho técnico para unidades mineras del Perú.
+                    </figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- ==================================
+             3. CONTENIDO PRINCIPAL: CATÁLOGO E-COMMERCE
+        =================================== -->
+        <section id="contenido" class="seccion-catalogo">
+            <div class="encabezado-seccion">
+                <h2>Catálogo de Tecnología Minera 4.0</h2>
+                <p id="contador-resultados" class="contador-resultados" aria-live="polite">Cargando inventario técnico...</p>
+            </div>
+
+            <!-- Panel de filtros, árbol recursivo de categorías y ordenamiento -->
+            <div class="panel-filtros" aria-label="Filtros del catálogo">
+                <div class="filtro-grupo">
+                    <label for="filtro-categoria">Categoría técnica:</label>
+                    <select id="filtro-categoria" name="filtro-categoria">
+                        <option value="todas">Todas las categorías</option>
+                        <option value="telemetria">Telemetría IoT</option>
+                        <option value="seguridad">Seguridad Inteligente</option>
+                        <option value="drones">Inspección Autónoma</option>
+                        <option value="comunicaciones">Energía y Comunicaciones</option>
+                    </select>
+                </div>
+
+                <div class="filtro-grupo">
+                    <label for="filtro-precio">Precio máximo: <strong id="valor-precio-max">S/ 12,000</strong></label>
+                    <input type="range" id="filtro-precio" name="filtro-precio" min="500" max="12000" step="100" value="12000">
+                </div>
+
+                <div class="filtro-grupo">
+                    <label for="orden-productos">Ordenar por:</label>
+                    <select id="orden-productos" name="orden-productos">
+                        <option value="destacados">Destacados</option>
+                        <option value="precio-asc">Precio: menor a mayor</option>
+                        <option value="precio-desc">Precio: mayor a menor</option>
+                        <option value="nombre-asc">Nombre: A - Z</option>
+                    </select>
+                </div>
+
+                <div class="filtro-grupo filtro-accion">
+                    <button type="button" id="btn-limpiar-filtros" class="btn-secundario">Restablecer filtros</button>
+                </div>
+            </div>
+
+            <!-- Árbol de categorías renderizado con función recursiva -->
+            <div id="arbol-categorias" class="arbol-categorias" aria-label="Resumen jerárquico de categorías"></div>
+
+            <!-- Layout principal del catálogo + aside informativo del esqueleto -->
+            <div class="catalogo-layout">
+                <!-- Contenedor con delegación de eventos (burbujeo) e intercepción (captura) -->
+                <div id="catalogo-grid" class="catalogo-grid" data-zona="catalogo" aria-live="polite">
+                    <article class="tarjeta-placeholder">
+                        <h3>Cargando catálogo de equipos...</h3>
+                        <p>Activa JavaScript para explorar el inventario interactivo de MineCore Tech Store.</p>
+                    </article>
+                </div>
+
+                <!-- INFORMACIÓN COMPLEMENTARIA DEL ESQUELETO -->
+                <aside class="panel-lateral-info" aria-label="Beneficios corporativos y monitor de eventos">
+                    <h3>Beneficios y Cupones Activos</h3>
+                    <p>Aplica estos códigos en tu carrito lateral para obtener descuentos corporativos inmediatos:</p>
+                    <ul class="lista-cupones">
+                        <li><strong>MINERIA40</strong> &mdash; 10% de descuento general</li>
+                        <li><strong>SEGURIDAD15</strong> &mdash; 15% en pedidos desde S/ 3,000</li>
+                        <li><strong>FLOTA10</strong> &mdash; S/ 250 de descuento directo</li>
+                    </ul>
+
+                    <article class="tarjeta-aside">
+                        <h3>Descuento Escalonado por Volumen</h3>
+                        <p>Calculado recursivamente según la cantidad total de equipos en el carrito: hasta 12% adicional por lote corporativo.</p>
+                        <a href="#informacion">Consultar tabla logística</a>
+                    </article>
+
+                    <article class="tarjeta-aside">
+                        <h3>Monitor de Eventos DOM (Captura / Burbujeo)</h3>
+                        <p class="texto-pequeno">Registro en vivo de interacciones capturadas en el flujo de compra:</p>
+                        <ul id="registro-eventos" class="registro-eventos" aria-live="polite">
+                            <li>Sistema listo. Esperando interacciones del usuario...</li>
+                        </ul>
+                    </article>
+                </aside>
+            </div>
+        </section>
+
+        <!-- ==================================
+             4. TABLA DE INFORMACIÓN Y SIMULADOR
+        =================================== -->
+        <section id="informacion" class="seccion-tabla">
+            <h2>Información Logística y Tarifario por Corredor Minero</h2>
+            <p>Tarifas referenciales de flete asegurado para hardware industrial y plazos de entrega a unidades operativas.</p>
+
+            <div class="tabla-responsiva">
+                <table>
+                    <caption>Cobertura Logística y Reglas de Despacho - MineCore Tech Store (2026)</caption>
+                    <thead>
+                        <tr>
+                            <th>Macro Región</th>
+                            <th>Corredor Minero</th>
+                            <th>Flete Estándar (S/)</th>
+                            <th>Plazo Estimado</th>
+                            <th>Prioridad Operativa</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td rowspan="2">Sierra Central</td>
+                            <td>Corredor Centro (Junín / Pasco / Huancavelica)</td>
+                            <td>S/ 95.00</td>
+                            <td>24 a 36 horas</td>
+                            <td>Despacho terrestre directo</td>
+                        </tr>
+                        <tr>
+                            <td>Lima Metropolitana y Callao (Hub Central)</td>
+                            <td>S/ 45.00</td>
+                            <td>Mismo día / 24h</td>
+                            <td>Entrega express urbana</td>
+                        </tr>
+                        <tr>
+                            <td rowspan="2">Corredores Nacionales</td>
+                            <td>Corredor Sur (Arequipa / Cusco / Apurímac / Moquegua)</td>
+                            <td>S/ 160.00</td>
+                            <td>48 horas</td>
+                            <td>Carga aérea / terrestre blindada</td>
+                        </tr>
+                        <tr>
+                            <td>Corredor Norte (Áncash / Cajamarca / La Libertad)</td>
+                            <td>S/ 145.00</td>
+                            <td>48 horas</td>
+                            <td>Transporte con seguimiento GPS</td>
+                        </tr>
+                    </tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="3">Envío estándar gratuito en pedidos superiores a S/ 8,500 (no incluye recargo urgente)</td>
+                            <td colspan="2">4 corredores activos</td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+
+            <!-- Simulador de financiamiento corporativo (demostración visible de bucle do...while) -->
+            <div class="simulador-cuotas">
+                <h3>Simulador Rápido de Cuotas Corporativas (Sin Interés)</h3>
+                <div class="simulador-controles">
+                    <div class="filtro-grupo">
+                        <label for="sim-monto">Monto estimado (S/):</label>
+                        <input type="number" id="sim-monto" min="500" max="100000" step="100" value="4800">
+                    </div>
+                    <div class="filtro-grupo">
+                        <label for="sim-cuotas">Número de cuotas (2 a 12):</label>
+                        <input type="number" id="sim-cuotas" min="2" max="12" value="4">
+                    </div>
+                    <div class="filtro-grupo filtro-accion">
+                        <button type="button" id="btn-simular-cuotas">Calcular Cronograma</button>
+                    </div>
+                </div>
+                <div id="resultado-cuotas" class="resultado-cuotas" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <!-- ==================================
+             5. COBERTURA, MULTIMEDIA Y RECURSOS
+        =================================== -->
+        <section id="recursos" class="seccion-recursos">
+            <h2>Cobertura Operativa y Recursos Institucionales</h2>
+
+            <!-- Bloque opcional con imagen de fondo del esqueleto -->
+            <div class="bloque-fondo">
+                <h3>Estándares de Ingeniería en Alta Montaña</h3>
+                <p>Nuestros equipos operan sobre los 4,500 m s. n. m. con protección IP67/IP68, telemetría en tiempo real y compatibilidad con Centros de Gestión Integrada de Operaciones.</p>
+                <div class="elemento-animado" aria-hidden="true"></div>
+            </div>
+
+            <div class="recursos-grid">
+                <!-- Mapa de cobertura usando mapa.jpg del esqueleto -->
+                <figure class="figura-mapa">
+                    <img src="imagenes/mapa.jpg"
+                         alt="Mapa referencial de rutas y corredores logísticos mineros atendidos por MineCore Tech Store"
+                         class="imagen">
+                    <figcaption>
+                        Red nacional de cobertura logística hacia unidades mineras de tajo abierto y subterráneas.
+                    </figcaption>
+                </figure>
+
+                <div class="recursos-multimedia">
+                    <!-- Reproductor de audio obligatorio del esqueleto -->
+                    <article>
+                        <h3>Cápsula de Audio Institucional</h3>
+                        <p>Escucha el resumen de nuestros protocolos de calibración certificada y soporte técnico en mina.</p>
+                        <audio controls>
+                            <source src="audio/audio.mp3" type="audio/mpeg">
+                            <source src="audio/audio.ogg" type="audio/ogg">
+                            Tu navegador no soporta el elemento de audio HTML5.
+                        </audio>
+                    </article>
+
+                    <!-- Gráfico SVG interactivo preservado del esqueleto -->
+                    <article>
+                        <h3>Arquitectura Modular de Telemetría (SVG)</h3>
+                        <p>Pasa el cursor sobre cada nodo del ecosistema operativo (Sensor, Gateway, Centro de Control):</p>
+                        <svg class="svg-arquitectura" viewBox="0 0 320 120" width="320" height="120" role="img" aria-label="Diagrama SVG de nodos Sensor, Gateway y Centro de Control">
+                            <circle cx="50" cy="60" r="36"></circle>
+                            <rect x="118" y="24" width="76" height="72" rx="6"></rect>
+                            <polygon points="260,20 302,60 260,100 218,60"></polygon>
+                        </svg>
+                    </article>
+                </div>
+            </div>
+
+            <p class="enlace-retorno">
+                <a href="#presentacion">Volver a la presentación principal</a>
+            </p>
+        </section>
+
+        <!-- ==================================
+             6. FORMULARIO DE COTIZACIÓN ESPECIAL
+        =================================== -->
+        <section id="formulario" class="seccion-formulario">
+            <h2>Solicitud de Cotización Corporativa o Soporte Técnico</h2>
+
+            <form id="form-cotizacion" action="#" method="post" autocomplete="on" novalidate>
+                <fieldset>
+                    <legend>Datos del Responsable</legend>
+
+                    <label for="nombre">Nombre completo:</label>
+                    <input type="text"
+                           id="nombre"
+                           name="nombre"
+                           placeholder="Ej. Ing. Carlos Mendoza Paredes"
+                           required>
+
+                    <label for="correo">Correo corporativo:</label>
+                    <input type="email"
+                           id="correo"
+                           name="correo"
+                           placeholder="nombre@empresa-minera.com"
+                           required>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Línea Tecnológica de Interés</legend>
+
+                    <label for="categoria">Categoría de equipamiento:</label>
+                    <select id="categoria" name="categoria" required>
+                        <option value="">Seleccionar categoría</option>
+                        <option value="telemetria">Telemetría IoT y Geotecnia</option>
+                        <option value="seguridad">Seguridad Inteligente y Fatiga</option>
+                        <option value="drones">Drones de Inspección y Fotogrametría</option>
+                        <option value="comunicaciones">Energía Solar y Redes LoRaWAN</option>
+                    </select>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Modalidad de Operación y Requerimientos</legend>
+
+                    <p>Tipo de operación minera:</p>
+                    <div class="opciones-linea">
+                        <input type="radio" id="opcion-a" name="alternativa" value="tajo-abierto" checked>
+                        <label for="opcion-a">Tajo Abierto</label>
+
+                        <input type="radio" id="opcion-b" name="alternativa" value="subterranea">
+                        <label for="opcion-b">Minería Subterránea</label>
+                    </div>
+
+                    <p>Servicios adicionales requeridos:</p>
+                    <div class="opciones-linea">
+                        <input type="checkbox" id="interes-1" name="intereses" value="calibracion">
+                        <label for="interes-1">Calibración certificada INACAL</label>
+
+                        <input type="checkbox" id="interes-2" name="intereses" value="capacitacion">
+                        <label for="interes-2">Capacitación en sitio para operadores</label>
+                    </div>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Especificaciones del Requerimiento</legend>
+
+                    <label for="mensaje">Detalla tu proyecto o volumen estimado:</label>
+                    <textarea id="mensaje"
+                              name="mensaje"
+                              rows="4"
+                              cols="40"
+                              placeholder="Indica unidad minera, altitud aproximada y cantidad de equipos requeridos..."
+                              maxlength="300"
+                              required></textarea>
+                </fieldset>
+
+                <button type="submit">Enviar Solicitud de Cotización</button>
+                <div id="feedback-cotizacion" class="feedback-formulario" role="status" aria-live="polite"></div>
+            </form>
+        </section>
+    </main>
+
+    <!-- ==================================
+         MODAL DE FICHA TÉCNICA POLIMÓRFICA
+    =================================== -->
+    <div id="modal-producto" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-titulo" hidden>
+        <div class="modal-contenido">
+            <div class="modal-cabecera">
+                <h2 id="modal-titulo">Ficha Técnica del Equipo</h2>
+                <button type="button" id="btn-cerrar-modal" class="btn-cerrar" aria-label="Cerrar ficha técnica">&times;</button>
+            </div>
+            <div id="modal-cuerpo" class="modal-cuerpo"></div>
+        </div>
+    </div>
+
+    <!-- ==================================
+         DRAWER LATERAL DE CARRITO Y CHECKOUT
+    =================================== -->
+    <div id="carrito-overlay" class="carrito-overlay" hidden></div>
+
+    <aside id="carrito-drawer" class="carrito-drawer" role="dialog" aria-modal="true" aria-labelledby="carrito-titulo" aria-hidden="true">
+        <div class="carrito-cabecera">
+            <h2 id="carrito-titulo">Carrito de Compras Minero</h2>
+            <button type="button" id="btn-cerrar-carrito" class="btn-cerrar" aria-label="Cerrar carrito">&times;</button>
+        </div>
+
+        <div class="carrito-cuerpo">
+            <p id="carrito-vacio" class="carrito-vacio">Tu carrito está vacío. Agrega equipos desde el catálogo técnico.</p>
+            <div id="carrito-items" class="carrito-items" data-zona="carrito"></div>
+
+            <!-- Cupón corporativo -->
+            <div class="bloque-cupon">
+                <label for="input-cupon">Cupón corporativo:</label>
+                <div class="cupon-linea">
+                    <input type="text" id="input-cupon" placeholder="Ej. MINERIA40" autocomplete="off">
+                    <button type="button" id="btn-aplicar-cupon">Aplicar</button>
+                </div>
+                <p id="mensaje-cupon" class="mensaje-cupon" aria-live="polite"></p>
+            </div>
+
+            <!-- Selección logística por corredor minero -->
+            <div class="bloque-logistica">
+                <label for="select-corredor">Corredor minero de destino:</label>
+                <select id="select-corredor">
+                    <option value="lima">Lima Metropolitana y Callao (S/ 45.00)</option>
+                    <option value="centro">Corredor Centro - Junín / Pasco (S/ 95.00)</option>
+                    <option value="norte">Corredor Norte - Áncash / Cajamarca (S/ 145.00)</option>
+                    <option value="sur">Corredor Sur - Arequipa / Cusco / Apurímac (S/ 160.00)</option>
+                </select>
+                <div class="opcion-urgente">
+                    <input type="checkbox" id="chk-envio-urgente">
+                    <label for="chk-envio-urgente">Despacho aéreo / prioritario 24h (+S/ 120.00)</label>
+                </div>
+            </div>
+
+            <!-- Resumen financiero automático -->
+            <div class="resumen-financiero" aria-live="polite">
+                <div class="resumen-fila"><span>Subtotal operativo:</span><strong id="resumen-subtotal">S/ 0.00</strong></div>
+                <div class="resumen-fila"><span>Dto. volumen (recursivo):</span><strong id="resumen-descuento-volumen">- S/ 0.00</strong></div>
+                <div class="resumen-fila"><span>Dto. cupón corporativo:</span><strong id="resumen-descuento-cupon">- S/ 0.00</strong></div>
+                <div class="resumen-fila"><span>IGV (18%):</span><strong id="resumen-igv">S/ 0.00</strong></div>
+                <div class="resumen-fila"><span>Flete logístico:</span><strong id="resumen-flete">S/ 0.00</strong></div>
+                <div class="resumen-fila resumen-total"><span>Total a pagar:</span><strong id="resumen-total">S/ 0.00</strong></div>
+            </div>
+
+            <div class="carrito-acciones-rapidas">
+                <button type="button" id="btn-vaciar-carrito" class="btn-peligro">Vaciar Carrito</button>
+            </div>
+
+            <!-- Formulario de checkout validado con RegExp y eventos focus/blur -->
+            <form id="form-checkout" class="form-checkout" novalidate>
+                <fieldset>
+                    <legend>Finalizar Orden de Compra</legend>
+
+                    <label for="chk-nombre">Nombre o Razón Social:</label>
+                    <input type="text" id="chk-nombre" name="chk-nombre" placeholder="Ej. Minera Andes S.A.C." required>
+                    <span class="error-campo" id="err-chk-nombre" aria-live="polite"></span>
+
+                    <label for="chk-documento">DNI (8 dígitos) o RUC (11 dígitos):</label>
+                    <input type="text" id="chk-documento" name="chk-documento" placeholder="Ej. 20601234567" required>
+                    <span class="error-campo" id="err-chk-documento" aria-live="polite"></span>
+
+                    <label for="chk-correo">Correo para comprobante:</label>
+                    <input type="email" id="chk-correo" name="chk-correo" placeholder="compras@unidadminera.pe" required>
+                    <span class="error-campo" id="err-chk-correo" aria-live="polite"></span>
+
+                    <label for="chk-telefono">Teléfono móvil (9 dígitos):</label>
+                    <input type="tel" id="chk-telefono" name="chk-telefono" placeholder="Ej. 987654321" required>
+                    <span class="error-campo" id="err-chk-telefono" aria-live="polite"></span>
+
+                    <label for="chk-unidad">Unidad Minera / Dirección de entrega:</label>
+                    <input type="text" id="chk-unidad" name="chk-unidad" placeholder="Ej. Campamento Zona Sur - Nivel 4200" required>
+                    <span class="error-campo" id="err-chk-unidad" aria-live="polite"></span>
+
+                    <div class="opcion-urgente">
+                        <input type="checkbox" id="chk-terminos" required>
+                        <label for="chk-terminos">Confirmo los datos técnicos y autorizo la generación de la orden.</label>
+                    </div>
+
+                    <button type="submit" id="btn-confirmar-pedido" class="btn-cta btn-bloque">Confirmar Orden de Compra</button>
+                </fieldset>
+            </form>
+
+            <!-- Comprobante generado dinámicamente con código de pedido -->
+            <div id="comprobante-orden" class="comprobante-orden" hidden aria-live="polite"></div>
+        </div>
+    </aside>
+
+    <!-- Contenedor de notificaciones Toast (setTimeout) -->
+    <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+    <!-- Botón flotante para subir (evento scroll) -->
+    <a href="#inicio" id="btn-subir" class="btn-subir" aria-label="Subir al inicio de la página" title="Volver arriba">&#8593;</a>
+
+    <!-- ==================================
+         7. PIE DE PÁGINA
+    =================================== -->
+    <footer class="pie-pagina">
+        <div class="contenedor">
+            <p><strong>MineCore Tech Store</strong> &mdash; Consolidado 2 (PA3) Diseño Web &bull; 2026</p>
+            <p>Autor: Fabrizio Angel Jessy Rojas Rojas &bull; Ingeniería de Sistemas e Informática</p>
+            <p><a href="#inicio">Volver al inicio</a></p>
+        </div>
+    </footer>
+</body>
+</html>
